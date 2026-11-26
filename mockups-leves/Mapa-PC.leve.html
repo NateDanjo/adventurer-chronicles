@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Hero Chronicle · Mapa (PC)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --gold:#D9B66A; --ink:#EADFC6; --muted:#B9A781; --line:rgba(201,164,92,.42);
+  --serif:'EB Garamond','Crimson Text',Cardo,serif; --cap:Cinzel,Cardo,serif;
+  --goldg:linear-gradient(180deg,#FFF0C8 0%,#E9C36F 45%,#A8772C 100%);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#2A1F14;font-family:var(--serif);color:var(--ink);overflow:hidden}
+a{color:#CDBB93;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.parch{height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(0,0,0,0) 62%,rgba(6,4,2,.8) 100%),radial-gradient(ellipse at 50% 0%,rgba(0,0,0,0) 40%,rgba(10,6,2,.55) 100%),url(data:image/webp;base64,IMAGEM_REMOVIDA_1) repeat,#33261A;background-size:auto,auto,768px}
+
+/* barra de navegação (igual às outras telas) */
+nav{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 48px;height:56px;background:rgba(14,9,4,.9);border-bottom:1px solid rgba(201,164,92,.5)}
+.brand{font-family:var(--cap);font-weight:700;font-size:15px;letter-spacing:.06em;color:var(--gold)}
+.tabs{display:flex;gap:30px;font-size:18px}
+.tabs a{position:relative;padding:16px 0 14px;border-bottom:2px solid transparent}
+.tabs a.on{color:#F4E4BC;font-weight:600;border-bottom-color:var(--gold)}
+.tabs a.on::before{content:"";position:absolute;top:2px;left:50%;width:7px;height:7px;margin-left:-3px;background:var(--gold);transform:rotate(45deg)}
+.navr{display:flex;align-items:center;gap:22px}
+.syncb{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px 0 6px;background:rgba(217,182,106,.08);border:1px solid rgba(217,182,106,.45);color:#A8977A;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.syncb.busy{color:#F4E4BC}
+.syncb.busy .ic{animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cur{display:flex;gap:18px;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cur span{display:flex;align-items:center;gap:6px}.cur img{height:22px}
+.cur .cry{color:#D9C2FF}
+
+/* ícones */
+.medal{width:40px;height:40px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#3A2A18,#140D06 75%);box-shadow:inset 0 0 0 1px rgba(217,182,106,.65),inset 0 0 0 3px #1A1209,inset 0 0 0 4px rgba(217,182,106,.25),0 3px 8px rgba(0,0,0,.5)}
+.medal.sm{width:30px;height:30px}.medal.sm .ic{width:16px;height:16px}
+.medal.lg{width:56px;height:56px}.medal.lg .ic{width:30px;height:30px}
+.ic{display:block;width:22px;height:22px;background:var(--goldg);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+.hg{display:inline-block;width:16px;height:16px;flex-shrink:0;background:var(--goldg);-webkit-mask:var(--m-tempo) center/contain no-repeat;mask:var(--m-tempo) center/contain no-repeat;vertical-align:-2px}
+.skulls{display:inline-flex;gap:3px;vertical-align:-2px}
+.sk-w{filter:drop-shadow(0 1px 0 rgba(232,200,140,.25)) drop-shadow(0 -1px 0 rgba(0,0,0,.7))}
+.sk-w.on{filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.sk{display:block;width:16px;height:16px;background:#160E07;-webkit-mask:var(--m-caveira) center/contain no-repeat;mask:var(--m-caveira) center/contain no-repeat}
+.sk.g{background:linear-gradient(180deg,#F2EEE6,#A7A39C)}
+.sk.r{background:linear-gradient(180deg,#FF9A88,#C2321F)}
+.coin{height:17px;vertical-align:-3px;margin-left:3px}
+.info{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1px solid rgba(201,164,92,.6);font-size:12px;font-style:italic;font-weight:700;color:#E7CD8C;cursor:help;position:relative;vertical-align:1px}
+.info .tip{display:none;position:absolute;right:-10px;top:26px;width:360px;padding:12px 14px;background:#1A1209;border:1px solid rgba(217,182,106,.6);box-shadow:0 10px 26px rgba(0,0,0,.6);font-style:normal;font-weight:400;font-size:16px;line-height:1.4;color:#EADFC6;text-align:left;z-index:50}
+.info:hover .tip{display:block}
+
+.panel{background:linear-gradient(180deg,rgba(18,12,6,.62),rgba(18,12,6,.42));border:1px solid var(--line);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.35);position:relative}
+.btn{min-height:44px;padding:0 18px;background:linear-gradient(180deg,#4A3720,#2E2214);border:1px solid rgba(217,182,106,.7);color:#F1D58E;font-size:18px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:#F1D58E;background:linear-gradient(180deg,#5A4428,#36281A)}
+.btn.gh{background:transparent;border-color:rgba(201,164,92,.4);color:#CDBB93}
+.btn.green{background:linear-gradient(180deg,#2F5A34,#1B3620);border-color:rgba(140,210,140,.6);color:#CFF0C4}
+.btn:disabled{opacity:.45;cursor:default;filter:grayscale(.4)}
+
+/* layout */
+main{flex:1;min-height:0;display:flex;justify-content:center;gap:24px;padding:20px 48px 26px}
+.mapbox{width:1061px;display:flex;flex-direction:column;padding:0}
+.gtabs{height:52px;flex-shrink:0;display:flex;border-bottom:1px solid rgba(201,164,92,.35);background:rgba(10,6,3,.55)}
+.gtab{display:flex;align-items:center;gap:10px;padding:0 26px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:#A8977A;font-family:var(--cap);font-size:15px;letter-spacing:.1em;position:relative}
+.gtab .ic{width:18px;height:18px;background:linear-gradient(180deg,#8E7E5E,#5E5038)}
+.gtab.on{color:#F4E4BC;border-bottom-color:var(--gold);background:linear-gradient(180deg,rgba(217,182,106,0),rgba(217,182,106,.08))}
+.gtab.on .ic{background:var(--goldg)}
+.gtab.on::after{content:"";position:absolute;bottom:-5px;left:50%;width:8px;height:8px;margin-left:-4px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 6px rgba(217,182,106,.7)}
+.gtab:disabled{opacity:.4;cursor:default}
+.gtabs .aside{margin-left:auto;display:flex;align-items:center;gap:10px;padding-right:20px;font-size:17px;color:#CDBB93}
+.gtabs .aside b{color:#F4E4BC}
+.view{flex:1;min-height:0;position:relative;overflow:hidden;display:none}
+.view.on{display:block}
+
+/* mapa */
+.map{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);aspect-ratio:4/3}
+.map img.base,.map img.lit{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.map img.base{filter:grayscale(.85) sepia(.35) brightness(.42) contrast(.95)}
+.map img.lit{transition:-webkit-mask .6s}
+.fog{position:absolute;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(40,44,48,.85) 0%,rgba(40,44,48,.55) 45%,rgba(40,44,48,0) 70%);filter:blur(6px)}
+.vign{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 80px rgba(0,0,0,.7)}
+.mk{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;z-index:3}
+.mk .medal{transition:transform .15s}
+.mk:hover .medal{transform:scale(1.12)}
+.mk .lb{font-family:var(--cap);font-size:13px;letter-spacing:.06em;color:#F4E4BC;padding:2px 8px;background:rgba(14,9,4,.78);border:1px solid rgba(201,164,92,.35);white-space:nowrap;text-shadow:0 1px 2px #000}
+.mk.sel .medal{box-shadow:inset 0 0 0 1px rgba(217,182,106,.65),inset 0 0 0 3px #1A1209,0 0 0 3px #F1D58E,0 0 18px rgba(241,213,142,.8)}
+.mk.sel .lb{border-color:#F1D58E;color:#FFF6DE}
+.mk.nao .medal{background:radial-gradient(circle at 50% 35%,#2A241C,#100C08 75%);box-shadow:inset 0 0 0 1px rgba(200,190,170,.45),0 3px 8px rgba(0,0,0,.5)}
+.mk.nao .ic{background:linear-gradient(180deg,#B8AE9A,#6E6656)}
+.mk.nao .lb{color:#C9BC9C}
+.mk.lock .medal{background:radial-gradient(circle at 50% 35%,#221C16,#0C0906 75%);box-shadow:inset 0 0 0 1px rgba(160,150,130,.35),0 3px 8px rgba(0,0,0,.5)}
+.mk.lock .ic{background:linear-gradient(180deg,#7E7564,#4A4336)}
+.mk.lock .lb{color:#9A8E76}
+.mk .badge{position:absolute;top:-4px;right:-6px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#1A1209;background:#E9C36F;box-shadow:0 1px 3px rgba(0,0,0,.6)}
+.mk .badge.tp{background:linear-gradient(135deg,#BFE9FF,#4FA3D9);width:14px;height:14px;transform:rotate(45deg);border-radius:2px;top:-2px;right:-3px}
+.mk .badge.lk{background:#3A3128;color:#CDBB93;border:1px solid rgba(201,164,92,.5)}
+.mk .badge.lk i{display:block;width:10px;height:10px;background:#CDBB93;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.mk .here{position:absolute;top:-30px;font-family:var(--cap);font-size:11px;letter-spacing:.1em;color:#1A1209;background:linear-gradient(180deg,#F6DE9E,#C99A45);padding:2px 7px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.6)}
+.mk .here::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#C99A45}
+.mk.cityk .medal{width:52px;height:52px}.mk.cityk .medal .ic{width:28px;height:28px}
+.mk .rt{font-size:14px;font-weight:700;color:#F4E4BC;background:rgba(14,9,4,.85);padding:0 6px;border:1px solid rgba(201,164,92,.5);display:flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+.mk.exp{cursor:pointer}
+.mk.exp .lb{font-size:14px;color:#C9D2DA;background:rgba(20,24,28,.75);border-color:rgba(170,190,210,.35);text-align:center;line-height:1.25;padding:5px 12px}
+.mk.exp .lb small{display:block;font-family:var(--serif);font-size:14px;letter-spacing:0;color:#9FB0BE}
+.ping{position:absolute;width:52px;height:52px;border-radius:50%;border:2px solid #F1D58E;animation:ping 2s ease-out infinite;pointer-events:none;top:0}
+@keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(2);opacity:0}}
+
+.legend{position:absolute;right:16px;bottom:14px;display:flex;gap:14px;padding:8px 14px;background:rgba(14,9,4,.82);border:1px solid rgba(201,164,92,.35);font-size:15px;color:#CDBB93;z-index:4}
+.legend span{display:flex;align-items:center;gap:7px}
+.lg-d{width:12px;height:12px;border-radius:50%}
+.lg-tp{width:10px;height:10px;transform:rotate(45deg);background:linear-gradient(135deg,#BFE9FF,#4FA3D9)}
+
+/* cidade */
+.city{position:absolute;inset:0;background:url(data:image/jpeg;base64,IMAGEM_REMOVIDA_2) center/cover}
+.city::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(20,13,6,0) 20%,rgba(20,13,6,.75) 70%)}
+.castle{position:absolute;left:50%;top:50%;width:430px;height:430px;margin:-235px 0 0 -215px;border-radius:50%;background:url(data:image/jpeg;base64,IMAGEM_REMOVIDA_3) center/cover;-webkit-mask:radial-gradient(circle,#000 52%,transparent 70%);mask:radial-gradient(circle,#000 52%,transparent 70%)}
+.ctitle{position:absolute;left:50%;top:22px;transform:translateX(-50%);text-align:center;z-index:2}
+.ctitle .k{font-family:var(--cap);font-size:13px;letter-spacing:.16em;color:#E7CD8C}
+.ctitle .n{font-size:38px;font-weight:600;color:#FFF4DA;line-height:1.1;text-shadow:0 2px 10px #000}
+.ctitle .s{font-size:16px;color:#A9D4A0;margin-top:2px}
+.cnote{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:15px;color:#B9A781;background:rgba(14,9,4,.75);padding:5px 14px;border:1px solid rgba(201,164,92,.3);white-space:nowrap;z-index:2}
+.bcol{position:absolute;top:40px;bottom:40px;width:290px;display:flex;flex-direction:column;justify-content:space-between;z-index:2}
+.bcol.l{left:24px}.bcol.r{right:24px}
+.bld{height:150px;display:flex;align-items:center;gap:14px;padding:14px 16px;background:linear-gradient(180deg,rgba(26,18,9,.9),rgba(18,12,6,.86));border:1px solid rgba(201,164,92,.45);box-shadow:0 8px 20px rgba(0,0,0,.5);cursor:pointer;text-align:left;color:inherit;position:relative}
+.bld:hover{border-color:rgba(241,213,142,.8)}
+.bld.sel{border-color:#F1D58E;box-shadow:0 0 0 1px #F1D58E,0 0 16px rgba(241,213,142,.4),0 8px 20px rgba(0,0,0,.5)}
+.bld .t{font-family:var(--cap);font-size:17px;font-weight:600;color:#FFF4DA;letter-spacing:.03em}
+.bld .d{font-size:16px;color:#B9A781;margin-top:4px;line-height:1.25}
+.bld .v{font-size:16px;font-weight:700;color:#F4E4BC;margin-top:6px}
+.bld .v.ok{color:#A9D4A0}
+.bld::after{content:"";position:absolute;top:50%;width:8px;height:8px;margin-top:-4px;background:rgba(217,182,106,.7);transform:rotate(45deg)}
+.bcol.l .bld::after{right:-5px}.bcol.r .bld::after{left:-5px}
+
+/* painel lateral */
+.side{width:560px;display:flex;flex-direction:column;padding:0}
+.shead{height:52px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid rgba(201,164,92,.35);background:rgba(10,6,3,.55)}
+.shead .k{font-family:var(--cap);font-size:13px;letter-spacing:.14em;color:#E7CD8C}
+.shead .n{font-size:17px;color:#CDBB93}
+.det{flex:1;min-height:0;display:flex;flex-direction:column;margin:18px;border:1px solid rgba(201,164,92,.5);box-shadow:0 10px 26px rgba(0,0,0,.45);background:#1A1209}
+.d-top{position:relative;padding:18px 20px 18px;height:170px;flex-shrink:0;overflow:hidden}
+.d-top::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 50%,rgba(255,255,255,.14),rgba(255,255,255,0) 50%);pointer-events:none}
+.t-cid{background:linear-gradient(155deg,#6E5434,#3E2E1A 60%,#24190D)}
+.t-cac{background:linear-gradient(155deg,#8A3A2A,#4E1E16 60%,#2A110C)}
+.t-col{background:linear-gradient(155deg,#2F7A5C,#1A4535 60%,#0F2A20)}
+.t-mas{background:linear-gradient(155deg,#4E4680,#2B2650 60%,#18152E)}
+.t-exp{background:linear-gradient(155deg,#4A5662,#2A323A 60%,#171C21)}
+.d-top.dim{filter:saturate(.45) brightness(.8)}
+.d-name{font-size:32px;font-weight:600;color:#FFF6DE;line-height:1.05;text-shadow:0 2px 6px rgba(0,0,0,.5);position:relative;z-index:2;max-width:72%}
+.d-sub{font-size:17px;color:rgba(255,246,222,.85);margin-top:6px;position:relative;z-index:2}
+.d-meta{display:flex;align-items:center;gap:16px;margin-top:12px;position:relative;z-index:2;font-size:16px;color:rgba(255,246,222,.8)}
+.d-glyph{position:absolute;right:22px;top:50%;margin-top:-52px;width:104px;height:104px;z-index:1;background:linear-gradient(180deg,rgba(255,246,222,.55),rgba(255,246,222,.18));-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+.stchip{position:absolute;left:20px;bottom:14px;z-index:2;font-family:var(--cap);font-size:12px;letter-spacing:.12em;padding:3px 9px;font-weight:600}
+.st-ok{background:rgba(30,60,36,.85);border:1px solid rgba(140,210,140,.6);color:#CFF0C4}
+.st-nao{background:rgba(60,48,26,.85);border:1px solid rgba(233,195,111,.7);color:#F6DE9E}
+.st-lock{background:rgba(40,32,26,.9);border:1px solid rgba(160,150,130,.5);color:#C9BC9C}
+.st-rota{background:rgba(26,46,66,.9);border:1px solid rgba(120,180,230,.6);color:#CFE6FF}
+.d-body{flex:1;min-height:0;padding:16px 20px 18px;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(234,223,198,.06),rgba(234,223,198,.02))}
+.small{font-family:var(--cap);font-size:12px;letter-spacing:.14em;color:var(--muted);margin:2px 0 8px;display:flex;align-items:center;gap:10px}
+.small::after{content:"";flex:1;height:1px;background:rgba(201,164,92,.25)}
+.row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid rgba(201,164,92,.16);font-size:17px}
+.row .nm{flex:1;color:#EADFC6}
+.row .du{display:flex;align-items:center;gap:5px;font-weight:600;color:#F4E4BC;font-variant-numeric:tabular-nums;width:86px}
+.row.off .nm,.row.off .du{color:#8E7E5E}
+.req{display:flex;align-items:center;gap:10px;font-size:17px;padding:8px 0}
+.req .x{color:#E8907E;font-weight:700}.req .ok{color:#A9D4A0;font-weight:700}
+.req b{color:#F4E4BC}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{border:1px solid rgba(201,164,92,.4);background:rgba(10,6,3,.45);padding:14px 14px 14px;display:flex;flex-direction:column;gap:8px;min-height:228px}
+.opt .ot{font-family:var(--cap);font-size:14px;letter-spacing:.1em;color:#E7CD8C;display:flex;align-items:center;gap:8px}
+.opt .on{font-size:18px;font-weight:600;color:#FFF4DA;line-height:1.15}
+.opt .ol{font-size:16px;color:#CDBB93;display:flex;align-items:center;justify-content:space-between}
+.opt .ol b{color:#F4E4BC;font-variant-numeric:tabular-nums}
+.opt .ol b.ok{color:#A9D4A0}
+.opt .btn{margin-top:auto;width:100%}
+.opt.dis{opacity:.5}
+.prog{height:10px;border-radius:10px;background:#100A05;border:1px solid rgba(201,164,92,.55);overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#4F8FD0,#9FD3FF);box-shadow:0 0 8px rgba(120,190,255,.6)}
+.note{font-size:16px;color:#A8977A;line-height:1.35;margin-top:12px}
+.note b{color:#CDBB93}
+.acts{display:flex;gap:10px;margin-top:auto;padding-top:14px}
+.acts .btn{flex:1}
+.bars{display:grid;grid-template-columns:34px 1fr 70px;align-items:center;gap:10px 12px;font-size:17px;font-variant-numeric:tabular-nums;padding:12px 14px;background:rgba(12,8,4,.6);border:1px solid rgba(201,164,92,.3)}
+.bars b{font-weight:800}
+.bar{height:12px;border-radius:12px;background:#100A05;border:1px solid rgba(201,164,92,.55);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:12px;transition:width .5s}
+.bars span{text-align:right;font-weight:600;color:#F4E4BC}
+.big{font-size:18px;line-height:1.4;color:#EADFC6;margin:0 0 14px}
+
+/* teste e aviso */
+.test{position:fixed;left:16px;bottom:16px;display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px dashed rgba(201,164,92,.35);background:rgba(14,9,4,.7);font-family:var(--cap);font-size:12px;letter-spacing:.12em;color:#8E7E5E;z-index:60}
+.test button{background:none;border:1px solid transparent;color:#A8977A;font-family:var(--serif);font-size:14px;padding:2px 8px;letter-spacing:0}
+.test button.on{border-color:rgba(217,182,106,.6);color:#F4E4BC}
+.toast{position:fixed;right:24px;bottom:24px;min-width:380px;padding:14px 18px;background:#1A1209;border:1px solid rgba(217,182,106,.7);box-shadow:0 12px 30px rgba(0,0,0,.6);font-size:17px;color:#EADFC6;transform:translateY(calc(100% + 40px));transition:transform .35s;z-index:70}
+.toast.on{transform:none}
+.toast .tt{font-family:var(--cap);font-size:13px;letter-spacing:.12em;color:#E7CD8C;margin-bottom:4px}
+.toast b{color:#A9D4A0}
+</style>
+</head>
+<body>
+<div class="parch">
+  <nav>
+    <div class="brand">Hero Chronicle</div>
+    <div class="tabs"><a href="Personagem-PC.html">Início</a><a href="Personagem-PC.html">Personagem</a><a href="Inventario-PC.html">Inventário</a><a href="Missoes-PC.html">Missões</a><a href="Loja-PC.html">Loja</a><a href="#" class="on">Mapa</a><a href="#">Habilidades</a></div>
+    <div class="navr">
+      <button class="syncb" id="syncb" title="Jornada atual"><span class="medal sm"><i class="ic" data-ic="sync"></i></span><span id="synct">Livre</span></button>
+      <div class="cur"><span><b id="gold" style="font-weight:600"></b><img src="data:image/webp;base64,IMAGEM_REMOVIDA_4" alt="ouro"></span><span><b id="energy" style="font-weight:600"></b><img src="data:image/webp;base64,IMAGEM_REMOVIDA_5" alt="energia"></span><span>34<img src="data:image/webp;base64,IMAGEM_REMOVIDA_6" alt="materiais"></span><span class="cry"><b>120</b><img src="data:image/png;base64,IMAGEM_REMOVIDA_7" alt="crystal"></span></div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="panel mapbox">
+      <div class="gtabs">
+        <button class="gtab on" data-v="mundo"><i class="ic" data-ic="mapa"></i>Região 1</button>
+        <button class="gtab" data-v="cidade" id="tab-cid"><i class="ic" data-ic="coroa"></i>Cidade 1</button>
+        <div class="aside">Áreas descobertas <b id="disc"></b>
+          <span class="info">i<span class="tip"><b style="color:#F1D58E">Como viajar</b><br>Área nova: faça a <b>rota</b> (uma missão curta, que dá XP) ou pague o <b>cocheiro</b> no Estábulo da cidade.<br><br>Depois de descoberta, a viagem até lá é <b>instantânea e grátis</b> pela Pedra de Teleporte.</span></span>
+        </div>
+      </div>
+      <div class="view on" id="v-mundo">
+        <div class="map" id="map">
+          <img class="base" id="base" alt="">
+          <img class="lit" id="lit" alt="Mapa da Região 1">
+          <div class="vign"></div>
+          <div id="mks"></div>
+          <div class="legend">
+            <span><i class="lg-d" style="background:#E9C36F"></i>Descoberta</span>
+            <span><i class="lg-tp"></i>Teleporte</span>
+            <span><i class="lg-d" style="background:#8A8170"></i>Não descoberta</span>
+            <span><i class="lg-d" style="background:#3A3128;border:1px solid #7E7564"></i>Trancada</span>
+          </div>
+        </div>
+      </div>
+      <div class="view" id="v-cidade">
+        <div class="city">
+          <div class="castle"></div>
+          <div class="ctitle"><div class="k">REGIÃO 1 · ZONA SEGURA</div><div class="n">Cidade 1</div></div>
+          <div class="bcol l" id="bl"></div>
+          <div class="bcol r" id="br"></div>
+          <div class="cnote">Arte da cidade provisória · recorte do mapa</div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel side">
+      <div class="shead"><span class="k" id="sk">ÁREA</span><span class="n" id="sn"></span></div>
+      <div class="det" id="det"></div>
+    </aside>
+  </main>
+</div>
+
+<div class="test">TESTE <button data-s="1" class="on">1×</button><button data-s="60">60×</button><button data-s="600">600×</button><span style="width:10px"></span><button data-h="novo">Herói novo</button><button data-h="nv3" class="on">Nv. 3</button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const A = {"map": "data:image/jpeg;base64,IMAGEM_REMOVIDA_8", "gold": "data:image/webp;base64,IMAGEM_REMOVIDA_9", "energy": "data:image/webp;base64,IMAGEM_REMOVIDA_10", "caveira": "data:image/png;base64,IMAGEM_REMOVIDA_11", "tempo": "data:image/png;base64,IMAGEM_REMOVIDA_12", "espada": "data:image/png;base64,IMAGEM_REMOVIDA_13", "picareta": "data:image/png;base64,IMAGEM_REMOVIDA_14", "pergaminho": "data:image/png;base64,IMAGEM_REMOVIDA_15", "vida": "data:image/webp;base64,IMAGEM_REMOVIDA_16", "mana": "data:image/webp;base64,IMAGEM_REMOVIDA_17"};
+const S = b => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">${b}</svg>`;
+const W = 'fill="#fff"', K = 'fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"';
+const ICONS = {
+  sync: S(`<path ${W} d="M12 3a9 9 0 0 1 8.5 6h-2.3A7 7 0 0 0 6.1 7.6L8.5 10H2V3.5l2.7 2.7A9 9 0 0 1 12 3zM3.5 15h2.3a7 7 0 0 0 12.1 1.4L15.5 14H22v6.5l-2.7-2.7A9 9 0 0 1 3.5 15z"/>`),
+  mapa: S(`<path ${W} d="M2 5.5l6-2.5 8 3 6-2.5v15.5l-6 2.5-8-3-6 2.5zM9 5.6v12.3l6 2.3V7.9z"/>`),
+  coroa: S(`<path ${W} d="M2.5 7.5l5 4.2L12 4.5l4.5 7.2 5-4.2-2 10.5h-15zM4.5 19.5h15v2.5h-15z"/>`),
+  casa: S(`<path ${W} d="M12 2.5l10 8.5h-3v10.5h-5V15h-4v6.5H5V11H2z"/>`),
+  cadeado: S(`<path ${W} d="M7 10V7a5 5 0 0 1 10 0v3h1.5v12h-13V10zm2.5 0h5V7a2.5 2.5 0 0 0-5 0z"/><path fill="#000" opacity=".5" d="M11 14h2v4h-2z"/>`),
+  frasco: S(`<path ${W} d="M9 2h6v2h-1v4.2c3 1.1 5 3.9 5 7.3A7.5 7.5 0 0 1 11.5 23h1A7.5 7.5 0 0 1 5 15.5c0-3.4 2-6.2 5-7.3V4H9z"/><path fill="#000" opacity=".45" d="M6.6 15h10.8a5.4 5.4 0 0 1-10.8 0z"/>`),
+  balanca: S(`<path ${W} d="M11 2h2v2.2l6.5 1.6-.4 1.6-1.1-.3 3 6.4c0 1.9-1.8 3.2-4 3.2s-4-1.3-4-3.2l2.9-6.2L13 6.4V20h4v2H7v-2h4V6.4l-2.9.7L11 13.3c0 1.9-1.8 3.2-4 3.2s-4-1.3-4-3.2l3-6.4-1.1.3-.4-1.6L11 4.2zM7 8.6l-2 4.4h4zm10 0l-2 4.4h4z"/>`),
+  livro: S(`<path ${W} d="M2.5 5.2c3.3-1.3 6.6-1.1 8.8 1v14.3c-2.3-1.9-5.5-2.1-8.8-.9zM21.5 5.2c-3.3-1.3-6.6-1.1-8.8 1v14.3c2.3-1.9 5.5-2.1 8.8-.9z"/>`),
+  bigorna: S(`<path ${W} d="M3 6h13c2.5 0 5 1.2 5.5 3.5H17c-.6 2.4-2.2 3.9-4 4.5V16h3v2H7v-2h3v-2C6.5 13.2 4 10.4 3 6z"/><path ${W} d="M5 20h13v2H5z"/>`),
+  cavalo: S(`<path ${W} d="M9 2l2.2 2.2C15.8 4 20 7.4 20 13v9h-4.5v-5.5c-1 .6-2.3.9-3.5.9l1.7 4.6H9.2L7.5 16c-1.6-.4-3-1.2-3.8-2.4l-1.2-1.8c-.5-.8-.3-1.8.4-2.3l4.3-3.2zm4.5 6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/>`),
+  portal: S(`<path ${W} d="M12 1.5l5.5 7.5L12 22.5 6.5 9z"/><path fill="#000" opacity=".4" d="M12 1.5V22.5L17.5 9z"/><path ${W} d="M3 9.5l1 1-1 1-1-1zM21 4l1 1-1 1-1-1zM20 16l.8.8-.8.8-.8-.8z"/>`),
+  folha: S(`<path ${W} d="M20.5 3.5C11 3 4 7.5 4 15.5c0 1.6.4 3 1 4.2L3 21.8l1.2 1.2 2.1-2.1c1.2.6 2.6 1 4.2 1 8-0 12.5-7 10-18.4zM7.4 18.3c2.4-4.6 6-8 10.6-10.4-3.7 3-6.6 6.6-8.8 11.1z"/>`),
+  peixe: S(`<path ${W} d="M2 12c2.7-4 6.4-6 10.4-6 3.6 0 6.6 1.8 8.6 4.3L23 8v8l-2-2.3C19 16.2 16 18 12.4 18 8.4 18 4.7 16 2 12zm6.2-1.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/>`),
+  machado: S(`<path ${W} d="M13.6 2.6c2.8-.2 5.6.9 7.6 2.9l.6.6-3.3 3.3c-.9.9-2.4.9-3.3 0L13.4 7.6 4.6 21.9c-.4.6-1.3.7-1.8.2s-.4-1.4.2-1.8l14.3-8.8-1.8-1.8c-.9-.9-.9-2.4 0-3.3z"/>`),
+  nevoa: S(`<path ${K} stroke-width="2.2" d="M3 8h13M6 12h15M3 16h12M8 20h10"/>`)
+};
+const $ = id => document.getElementById(id);
+const PNG = {caveira:A.caveira, tempo:A.tempo, espada:A.espada, picareta:A.picareta, pergaminho:A.pergaminho};
+const svgU = k => `url("data:image/svg+xml,${encodeURIComponent(ICONS[k])}")`;
+const icU = k => PNG[k] ? `url("${PNG[k]}")` : svgU(k);
+const setIc = el => { const u = icU(el.dataset.ic); el.style.webkitMaskImage = u; el.style.maskImage = u; };
+$('base').src = $('lit').src = A.map;
+const root = document.documentElement.style;
+root.setProperty('--m-caveira', `url("${PNG.caveira}")`);
+root.setProperty('--m-tempo', `url("${PNG.tempo}")`);
+const COIN = `<img class="coin" src="${A.gold}" alt="ouro">`;
+const EN = `<img class="coin" src="${A.energy}" alt="energia">`;
+function skulls(p){
+  return `<span class="skulls">${[1,2,3,4,5].map(k => `<span class="sk-w${k<=p?' on':''}"><i class="sk${k<=p?(p>=4?' r':' g'):''}"></i></span>`).join('')}</span>`;
+}
+const fmt = n => n.toLocaleString('pt-BR');
+const fmtT = s => { s = Math.max(0, Math.ceil(s)); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60; return h ? `${h}h ${String(m).padStart(2,'0')}min` : `${m}:${String(x).padStart(2,'0')}`; };
+const durTxt = m => m >= 60 ? (m%60 ? `${Math.floor(m/60)}h ${m%60}min` : `${m/60}h`) : `${m} min`;
+
+/* ===== dados (exemplo) ===== */
+const TIPO = {cid:'Cidade', cac:'Caçada', col:'Coleta', mas:'Masmorra', exp:'Expansão'};
+const MIS = {
+  1:['Recados na cidade','pergaminho',10,0], 2:['Aula na Academia','livro',30,0], 9:['Guarda noturna da muralha','espada',480,1],
+  3:['Slimes do prado','espada',20,1], 8:['Lago calmo','peixe',60,1], 5:['Pedreira velha','picareta',30,1],
+  6:['Bosque de ervas','folha',30,1], 7:['Clareira do carvalho','machado',30,1], 4:['Lobos da orla','espada',60,2],
+  10:['Ninho goblin','espada',240,3], 11:['Cripta do Vigia','caveira',480,4], 12:['Covil do Rei Slime','caveira',720,5]
+};
+// x,y em % do mapa; r = raio revelado (% da largura)
+const AREAS = [
+  {id:'cid', n:'Cidade 1', t:'cid', ic:'coroa', x:57.2, y:61.5, r:11, p:0, nv:1, mis:[1,2,9], city:true},
+  {id:'prado', n:'Prado do Moinho', t:'cac', ic:'espada', x:41, y:59.5, r:9, p:1, nv:1, mis:[3,8], rota:{n:'Estrada do moinho', d:10, p:0, en:2, xp:10}, coch:30},
+  {id:'pedreira', n:'Pedreira Velha', t:'col', ic:'picareta', x:33.5, y:44, r:9, p:1, nv:1, mis:[5], rota:{n:'Trilha da pedreira', d:20, p:1, en:3, xp:15}, coch:40},
+  {id:'bosque', n:'Bosque do Sul', t:'col', ic:'folha', x:39.5, y:79, r:11, p:1, nv:2, mis:[6,7], rota:{n:'Atravessar a ponte do sul', d:20, p:1, en:3, xp:20}, coch:60},
+  {id:'orla', n:'Orla Leste', t:'cac', ic:'espada', x:78.5, y:66.5, r:10, p:2, nv:3, mis:[4], rota:{n:'Estrada da orla', d:40, p:2, en:6, xp:45}, coch:90},
+  {id:'norte', n:'Pico do Norte', t:'cac', ic:'espada', x:39.5, y:16, r:10, p:3, nv:6, mis:[10], rota:{n:'Subida do pico', d:60, p:3, en:8, xp:80}, coch:150},
+  {id:'vigia', n:'Torre do Vigia', t:'mas', ic:'caveira', x:65.3, y:28, r:8, p:4, poder:300, mis:[11], rota:{n:'Portões da torre', d:60, p:3, en:8, xp:90}, coch:200},
+  {id:'covil', n:'Caverna do Oeste', t:'mas', ic:'caveira', x:11, y:44, r:12, p:5, poder:500, mis:[12], rota:{n:'Ponte do oeste', d:120, p:4, en:12, xp:150}, coch:300},
+  {id:'ilha', n:'Ilha da Torre', t:'exp', ic:'nevoa', x:87, y:12.5, exp:true}
+];
+const BLD = [
+  {id:'estalagem', n:'Estalagem', ic:'casa', d:'Descansar cura todo o HP e MP.', v:()=>`25 ${COIN}`},
+  {id:'comerciante', n:'Comerciante', ic:'frasco', d:'Poções, ração e ferramentas a preço fixo.', v:()=>'Abre na Loja'},
+  {id:'mercado', n:'Mercado', ic:'balanca', d:'Anúncios de outros jogadores.', v:()=>'Abre na Loja'},
+  {id:'quadro', n:'Quadro de Missões', ic:'pergaminho', d:'Todas as missões das áreas descobertas.', v:()=>`${missoesLib()} liberadas`},
+  {id:'academia', n:'Academia', ic:'livro', d:'Aulas e recados. Missões de Cidade, sem risco.', v:()=>'2 missões'},
+  {id:'ferreiro', n:'Ferreiro', ic:'bigorna', d:'Melhorar e refinar equipamentos.', v:()=>'Abre na Personagem'},
+  {id:'estabulo', n:'Estábulo', ic:'cavalo', d:'O cocheiro leva você a áreas não descobertas.', v:()=>{const k = AREAS.filter(a => st(a)==='nao').length; return k ? `${k} ${k>1?'rotas':'rota'} disponíveis` : 'Nenhuma rota nova';}},
+  {id:'teleporte', n:'Pedra de Teleporte', ic:'portal', d:'Viaje na hora para áreas descobertas.', v:()=>`<span class="ok">${discCount()} destinos</span>`}
+];
+
+/* ===== estado ===== */
+const HERO = {nv:3, poder:128, gold:1250, en:18, enMax:60, hp:62, hpMax:100, mp:30, mpMax:40};
+let disc = new Set(['cid','prado','pedreira']);
+let here = 'cid', sel = 'cid', selB = 'estalagem', view = 'mundo';
+let rota = null; // {id, fim, tot}
+let speed = 1;
+
+const reqOk = a => (!a.nv || HERO.nv >= a.nv) && (!a.poder || HERO.poder >= a.poder);
+function st(a){
+  if (a.exp) return 'exp';
+  if (disc.has(a.id)) return 'ok';
+  if (rota && rota.id === a.id) return 'rota';
+  return reqOk(a) ? 'nao' : 'lock';
+}
+const discCount = () => AREAS.filter(a => disc.has(a.id)).length;
+const missoesLib = () => AREAS.filter(a => disc.has(a.id)).reduce((s,a) => s + a.mis.length, 0);
+
+/* ===== render ===== */
+function renderTop(){
+  $('gold').textContent = fmt(HERO.gold);
+  $('energy').textContent = `${HERO.en}/${HERO.enMax}`;
+  $('disc').textContent = `${discCount()} de ${AREAS.filter(a=>!a.exp).length}`;
+  const sb = $('syncb');
+  if (rota){ sb.className = 'syncb busy'; $('synct').textContent = fmtT((rota.fim - now())/1000); }
+  else { sb.className = 'syncb'; $('synct').textContent = 'Livre'; }
+}
+function renderMap(){
+  // revela as áreas descobertas (o resto fica na névoa)
+  const W0 = $('map').clientWidth/100;
+  const g = AREAS.filter(a => disc.has(a.id)).map(a => `radial-gradient(circle at ${a.x}% ${a.y}%, #000 ${a.r*W0*.6}px, rgba(0,0,0,0) ${a.r*W0*.6+W0*6}px)`).join(',');
+  const lit = $('lit'); lit.style.webkitMaskImage = g || 'none'; lit.style.maskImage = g || 'none';
+  if (!g){ lit.style.opacity = 0; } else lit.style.opacity = 1;
+  $('mks').innerHTML = AREAS.map(a => {
+    const s = st(a);
+    if (s === 'exp') return `<div class="mk exp${sel===a.id?' sel':''}" data-a="${a.id}" style="left:${a.x}%;top:${a.y}%"><span class="lb">${a.n}<small>Expansão 2 · em breve</small></span></div>`;
+    let badge = '';
+    if (s === 'ok' && !a.city) badge = '<span class="badge tp"></span>';
+    if (s === 'lock') badge = `<span class="badge lk"><i data-ic="cadeado"></i></span>`;
+    if (s === 'nao') badge = '<span class="badge">?</span>';
+    const extra = s === 'rota' ? `<span class="rt"><i class="hg"></i><span data-cd>${fmtT((rota.fim-now())/1000)}</span></span>` : `<span class="lb">${a.n}</span>`;
+    return `<div class="mk ${s}${a.city?' cityk':''}${sel===a.id?' sel':''}" data-a="${a.id}" style="left:${a.x}%;top:${a.y}%">
+      ${here===a.id?'<span class="ping"></span><span class="here">VOCÊ ESTÁ AQUI</span>':''}
+      <span class="medal" style="position:relative"><i class="ic" data-ic="${a.ic}"></i>${badge}</span>${extra}</div>`;
+  }).join('');
+  $('mks').querySelectorAll('[data-ic]').forEach(setIc);
+  $('mks').querySelectorAll('.mk').forEach(m => m.onclick = () => { sel = m.dataset.a; renderAll(); });
+}
+function renderCity(){
+  const card = b => `<button class="bld${selB===b.id?' sel':''}" data-b="${b.id}"><span class="medal lg"><i class="ic" data-ic="${b.ic}"></i></span><span><div class="t">${b.n}</div><div class="d">${b.d}</div><div class="v">${b.v()}</div></span></button>`;
+  $('bl').innerHTML = BLD.slice(0,4).map(card).join('');
+  $('br').innerHTML = BLD.slice(4).map(card).join('');
+  document.querySelectorAll('#v-cidade [data-ic]').forEach(setIc);
+  document.querySelectorAll('.bld').forEach(b => b.onclick = () => { selB = b.dataset.b; renderAll(); });
+}
+const misRows = ids => ids.map(i => { const m = MIS[i]; return `<div class="row"><span class="medal sm"><i class="ic" data-ic="${m[1]}"></i></span><span class="nm">${m[0]}</span><span class="du"><i class="hg"></i>${durTxt(m[2])}</span>${skulls(m[3])}</div>`; }).join('');
+
+function areaDetail(a){
+  const s = st(a);
+  $('sk').textContent = 'ÁREA'; $('sn').textContent = a.exp ? 'Expansão 2' : 'Região 1';
+  const chip = {ok: a.city ? '<span class="stchip st-ok">ZONA SEGURA</span>' : '<span class="stchip st-ok">◆ TELEPORTE LIBERADO</span>', nao:'<span class="stchip st-nao">NÃO DESCOBERTA</span>', lock:'<span class="stchip st-lock">TRANCADA</span>', rota:'<span class="stchip st-rota">EM ROTA</span>', exp:'<span class="stchip st-lock">EM BREVE</span>'}[s];
+  const rec = a.poder ? `Poder recomendado <b style="color:#FFF6DE">${a.poder}</b>` : a.exp ? '' : `Nível <b style="color:#FFF6DE">${a.nv}+</b>`;
+  const top = `<div class="d-top t-${a.t}${s==='lock'||s==='exp'?' dim':''}"><i class="d-glyph" data-ic="${a.ic}"></i>
+    <div class="d-name">${a.n}</div><div class="d-sub">${a.exp ? 'Próxima expansão' : `${TIPO[a.t]} · Região 1`}</div>
+    ${a.exp ? '' : `<div class="d-meta">${a.p ? skulls(a.p) : '<span style="color:#A9D4A0">Sem perigo</span>'}<span>${rec}</span></div>`}${chip}</div>`;
+  let body = '';
+  if (s === 'exp'){
+    body = `<p class="big">Uma ilha além do mar do norte, ainda coberta pela névoa.</p>
+      <div class="small">QUANDO CHEGAR</div>
+      <div class="req"><span class="medal sm"><i class="ic" data-ic="nevoa"></i></span>Abre com a <b>Expansão 2</b>: nova cidade, novas áreas e um nível de perigo acima.</div>
+      <p class="note">A ponte já aparece no mapa para dar vontade de chegar lá. Até a expansão sair, não dá para descobrir.</p>`;
+  } else if (s === 'ok'){
+    const isHere = here === a.id;
+    body = `<div class="small">MISSÕES NESTA ÁREA · ${a.mis.length}</div>${misRows(a.mis)}
+      <p class="note">${a.city ? 'Na cidade ficam a Estalagem, o Comerciante, o Mercado e o Quadro de Missões.' : 'Área descoberta: a viagem até aqui é <b>instantânea e grátis</b>.'}</p>
+      <div class="acts">${a.city
+        ? `<button class="btn" data-act="entrar">Entrar na cidade</button>${isHere?'':'<button class="btn gh" data-act="tp">Teleportar</button>'}`
+        : `${isHere ? '<button class="btn" disabled>Você está aqui</button>' : '<button class="btn" data-act="tp"><span class="medal sm" style="width:24px;height:24px"><i class="ic" data-ic="portal" style="width:13px;height:13px"></i></span>Teleportar</button>'}<a class="btn gh" href="Missoes-PC.html#quadro">Ver missões</a>`}</div>`;
+  } else {
+    const r = a.rota, lock = s === 'lock';
+    const reqs = [];
+    if (a.nv) reqs.push(`<div class="req"><span class="${HERO.nv>=a.nv?'ok':'x'}">${HERO.nv>=a.nv?'✓':'✗'}</span>Nível ${a.nv} <span style="color:#A8977A">· você é <b>Nv. ${HERO.nv}</b></span></div>`);
+    if (a.poder) reqs.push(`<div class="req"><span class="${HERO.poder>=a.poder?'ok':'x'}">${HERO.poder>=a.poder?'✓':'✗'}</span>Poder ${a.poder} <span style="color:#A8977A">· você tem <b>${HERO.poder}</b></span></div>`);
+    let rotaBox;
+    if (s === 'rota'){
+      const left = (rota.fim - now())/1000, pct = Math.min(100, 100 - left/rota.tot*100);
+      rotaBox = `<div class="opt"><div class="ot"><i class="ic" data-ic="mapa" style="width:16px;height:16px"></i>ROTA A PÉ</div><div class="on">${r.n}</div>
+        <div class="prog"><i data-pg style="width:${pct}%"></i></div>
+        <div class="ol">Chega em <b data-cd>${fmtT(left)}</b></div>
+        <div class="ol">Ao chegar <b class="ok">+${r.xp} XP</b></div>
+        <button class="btn gh" data-act="desistir">Desistir</button></div>`;
+    } else {
+      const semEn = HERO.en < r.en;
+      rotaBox = `<div class="opt${lock?' dis':''}"><div class="ot"><i class="ic" data-ic="mapa" style="width:16px;height:16px"></i>ROTA A PÉ</div><div class="on">${r.n}</div>
+        <div class="ol">Tempo <b><i class="hg"></i> ${durTxt(r.d)}</b></div>
+        <div class="ol">Perigo ${r.p ? skulls(r.p) : '<b class="ok">Nenhum</b>'}</div>
+        <div class="ol">Energia <b${semEn?' style="color:#E8907E"':''}>${r.en}${EN}</b></div>
+        <div class="ol">Ao chegar <b class="ok">+${r.xp} XP</b></div>
+        <button class="btn" data-act="rota" ${lock||semEn||rota?'disabled':''}>${lock ? 'Trancada' : rota ? 'Já está em rota' : semEn ? 'Falta energia' : 'Partir'}</button></div>`;
+    }
+    const semOuro = HERO.gold < a.coch;
+    const cochBox = `<div class="opt${lock?' dis':''}"><div class="ot"><i class="ic" data-ic="cavalo" style="width:16px;height:16px"></i>COCHEIRO</div><div class="on">Ir de carroça</div>
+        <div class="ol">Tempo <b class="ok">na hora</b></div>
+        <div class="ol">Perigo <b class="ok">Nenhum</b></div>
+        <div class="ol">Custo <b>${a.coch}${COIN}</b></div>
+        <div class="ol">Ao chegar <b style="color:#A8977A">sem XP</b></div>
+        <button class="btn" data-act="coch" ${lock||semOuro||s==='rota'?'disabled':''}>${lock ? 'Trancada' : semOuro ? 'Falta ouro' : `Pagar ${a.coch}${COIN}`}</button></div>`;
+    body = `${lock ? `<div class="small">REQUISITO</div>${reqs.join('')}` : `<div class="small">MISSÕES NESTA ÁREA · ${a.mis.length}</div>${misRows(a.mis)}`}
+      <div class="small" style="margin-top:14px">COMO CHEGAR</div>
+      <div class="opts">${rotaBox}${cochBox}</div>
+      <p class="note">Depois de descoberta, a viagem para cá é <b>instantânea e grátis</b>.</p>`;
+  }
+  $('det').innerHTML = top + `<div class="d-body">${body}</div>`;
+}
+
+function bldDetail(b){
+  $('sk').textContent = 'CIDADE 1'; $('sn').textContent = 'Zona segura';
+  const top = `<div class="d-top t-cid"><i class="d-glyph" data-ic="${b.ic}"></i><div class="d-name">${b.n}</div><div class="d-sub">${b.d}</div></div>`;
+  let body = '';
+  const disc2 = AREAS.filter(a => !a.exp && !a.city);
+  if (b.id === 'estalagem'){
+    const cheio = HERO.hp === HERO.hpMax && HERO.mp === HERO.mpMax;
+    body = `<div class="small">SEU HERÓI</div>
+      <div class="bars"><b style="color:#E8796A">HP</b><span class="bar"><i style="width:${HERO.hp/HERO.hpMax*100}%;background:linear-gradient(180deg,#FF8A73,#B8321F)"></i></span><span>${HERO.hp}/${HERO.hpMax}</span>
+      <b style="color:#79A9F0">MP</b><span class="bar"><i style="width:${HERO.mp/HERO.mpMax*100}%;background:linear-gradient(180deg,#8FC0FF,#2F63C0)"></i></span><span>${HERO.mp}/${HERO.mpMax}</span></div>
+      <p class="note">Sem descansar, o HP volta sozinho (5 por hora). A Estalagem enche tudo na hora.<br>Só dá para descansar com o herói na cidade, sem missão em andamento.</p>
+      <div class="acts"><button class="btn" data-act="descansar" ${cheio||HERO.gold<25?'disabled':''}>${cheio ? 'HP e MP cheios' : `Descansar · 25${COIN}`}</button></div>`;
+  } else if (b.id === 'comerciante'){
+    body = `<div class="small">À VENDA</div>
+      ${[['Poção de Vida',15,A.vida],['Poção de Mana',15,A.mana],['Ração de Viagem',30,A.energy]].map(([n,p,img]) => `<div class="row"><img src="${img}" style="width:30px;height:30px;object-fit:contain"><span class="nm">${n}</span><b style="color:#F4E4BC">${p}${COIN}</b></div>`).join('')}
+      ${[['Picareta','picareta',120],['Foice','folha',120],['Machado','machado',120],['Vara de pesca','peixe',150]].map(([n,ic,p]) => `<div class="row"><span class="medal sm"><i class="ic" data-ic="${ic}"></i></span><span class="nm">${n}</span><b style="color:#F4E4BC">${p}${COIN}</b></div>`).join('')}
+      <div class="acts"><a class="btn" href="Loja-PC.html#comerciante">Abrir Comerciante</a></div>`;
+  } else if (b.id === 'mercado'){
+    body = `<p class="big">Itens que outros jogadores estão vendendo por ouro. Funciona como o Market Board: você compra o lote inteiro.</p>
+      <div class="small">RESUMO</div>
+      <div class="row"><span class="nm">Taxa do Mercado</span><b style="color:#F4E4BC">6%</b></div>
+      <div class="row"><span class="nm">Seus anúncios</span><b style="color:#F4E4BC">3 de 10</b></div>
+      <div class="acts"><a class="btn" href="Loja-PC.html">Abrir Mercado</a><a class="btn gh" href="Loja-PC.html#vendas">Minhas vendas</a></div>`;
+  } else if (b.id === 'quadro'){
+    const lib = AREAS.filter(a => disc.has(a.id));
+    body = `<div class="small">ÁREAS DESCOBERTAS · ${lib.length}</div>
+      ${lib.map(a => `<div class="row"><span class="medal sm"><i class="ic" data-ic="${a.ic}"></i></span><span class="nm">${a.n}</span><b style="color:#F4E4BC">${a.mis.length} ${a.mis.length>1?'missões':'missão'}</b></div>`).join('')}
+      <p class="note">Missões das áreas não descobertas aparecem trancadas no Quadro, com "Descubra a área no Mapa".</p>
+      <div class="acts"><a class="btn" href="Missoes-PC.html#quadro">Abrir Quadro de Missões</a></div>`;
+  } else if (b.id === 'academia'){
+    body = `<div class="small">MISSÕES DE CIDADE</div>${misRows([1,2])}
+      <p class="note">Sem risco e sem gastar HP. Boas para o começo e para quando o herói está ferido.</p>
+      <div class="acts"><a class="btn" href="Missoes-PC.html#quadro">Ver no Quadro</a></div>`;
+  } else if (b.id === 'ferreiro'){
+    body = `<p class="big">Suba o nível dos seus itens com ouro e materiais, ou refine juntando um item igual.</p>
+      <div class="small">O QUE ELE FAZ</div>
+      <div class="row"><span class="medal sm"><i class="ic" data-ic="bigorna"></i></span><span class="nm">Nível do item</span><span style="color:#B9A781">ouro + materiais</span></div>
+      <div class="row"><span class="medal sm"><i class="ic" data-ic="portal"></i></span><span class="nm">Refino R1–R5</span><span style="color:#B9A781">item igual + ouro</span></div>
+      <p class="note">Proposta: o Ferreiro é só o "lugar" na cidade. A janela de Melhorar continua abrindo da Personagem e do Inventário.</p>
+      <div class="acts"><a class="btn" href="Personagem-PC.html#melhorar">Abrir Melhorar</a></div>`;
+  } else if (b.id === 'estabulo'){
+    const list = disc2.filter(a => !disc.has(a.id));
+    body = `<div class="small">ROTAS DO COCHEIRO</div>
+      ${list.length ? list.map(a => { const s = st(a); return `<div class="row${s==='lock'?' off':''}"><span class="medal sm"><i class="ic" data-ic="${a.ic}"></i></span><span class="nm">${a.n}${s==='lock'?` <span style="font-size:15px;color:#E8907E">· ${a.poder?`Poder ${a.poder}`:`Nv. ${a.nv}`}</span>`:''}</span>${s==='lock' ? '<span style="color:#8E7E5E">Trancada</span>' : s==='rota' ? '<span style="color:#CFE6FF">Em rota</span>' : `<button class="btn" style="min-height:34px;font-size:16px;padding:0 12px" data-act="coch" data-id="${a.id}" ${HERO.gold<a.coch?'disabled':''}>${a.coch}${COIN}</button>`}</div>`; }).join('') : '<p class="note">Você já descobriu todas as áreas da Região 1.</p>'}
+      <p class="note">O cocheiro leva na hora, mas não dá XP. Quem não quer pagar faz a rota a pé pelo Mapa.</p>`;
+  } else if (b.id === 'teleporte'){
+    body = `<div class="small">DESTINOS · GRÁTIS</div>
+      ${AREAS.filter(a => disc.has(a.id)).map(a => `<div class="row"><span class="medal sm"><i class="ic" data-ic="${a.ic}"></i></span><span class="nm">${a.n}</span>${here===a.id ? '<span style="color:#A9D4A0;font-weight:600">Você está aqui</span>' : `<button class="btn" style="min-height:34px;font-size:16px;padding:0 14px" data-act="tp" data-id="${a.id}">Ir</button>`}</div>`).join('')}
+      <p class="note">Cada área descoberta liga uma pedra. A viagem é instantânea e grátis.</p>`;
+  }
+  $('det').innerHTML = top + `<div class="d-body">${body}</div>`;
+}
+
+function renderSide(){
+  if (view === 'cidade') bldDetail(BLD.find(b => b.id === selB));
+  else areaDetail(AREAS.find(a => a.id === sel));
+  $('det').querySelectorAll('[data-ic]').forEach(setIc);
+  $('det').querySelectorAll('[data-act]').forEach(b => b.onclick = () => act(b.dataset.act, b.dataset.id || sel));
+}
+function renderAll(){
+  document.querySelectorAll('.gtab').forEach(t => t.classList.toggle('on', t.dataset.v === view));
+  $('v-mundo').classList.toggle('on', view === 'mundo');
+  $('v-cidade').classList.toggle('on', view === 'cidade');
+  $('tab-cid').disabled = here !== 'cid';
+  renderTop(); renderMap(); renderCity(); renderSide();
+}
+
+/* ===== ações ===== */
+function toast(t, html){ const el = $('toast'); el.innerHTML = `<div class="tt">${t}</div>${html}`; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 4200); }
+function descobrir(a, xp){
+  disc.add(a.id);
+  toast('ÁREA DESCOBERTA', `${a.n} · teleporte liberado${xp ? ` · <b>+${xp} XP</b>` : ''}`);
+}
+function act(k, id){
+  const a = AREAS.find(x => x.id === id);
+  if (k === 'entrar'){ view = 'cidade'; }
+  if (k === 'tp'){ here = id; sel = id; if (view === 'cidade' && id !== 'cid') view = 'mundo'; toast('TELEPORTE', `Você chegou em ${a.n}.`); }
+  if (k === 'coch'){ HERO.gold -= a.coch; descobrir(a, 0); here = a.id; if (view === 'mundo') sel = a.id; }
+  if (k === 'rota'){ HERO.en -= a.rota.en; rota = {id:a.id, tot:a.rota.d*60, fim: now() + a.rota.d*60*1000, en:a.rota.en}; }
+  if (k === 'desistir'){ HERO.en += rota.en; rota = null; toast('ROTA CANCELADA', 'A energia voltou.'); }
+  if (k === 'descansar'){ HERO.gold -= 25; HERO.hp = HERO.hpMax; HERO.mp = HERO.mpMax; toast('ESTALAGEM', 'HP e MP cheios · −25' + COIN); }
+  renderAll();
+}
+document.querySelectorAll('.gtab').forEach(t => t.onclick = () => { if (t.disabled) return; view = t.dataset.v; renderAll(); });
+
+/* ===== tempo (com acelerador de teste) ===== */
+let vt = Date.now(), last = Date.now();
+const now = () => vt;
+setInterval(() => {
+  const r = Date.now(); vt += (r - last) * speed; last = r;
+  if (rota && now() >= rota.fim){ const a = AREAS.find(x => x.id === rota.id); rota = null; descobrir(a, a.rota.xp); here = a.id; renderAll(); return; }
+  if (rota){
+    const left = (rota.fim - now())/1000;
+    document.querySelectorAll('[data-cd]').forEach(e => e.textContent = fmtT(left));
+    const pg = document.querySelector('[data-pg]'); if (pg) pg.style.width = Math.min(100, 100 - left/rota.tot*100) + '%';
+    $('synct').textContent = fmtT(left);
+  }
+}, 250);
+document.querySelectorAll('.test [data-s]').forEach(b => b.onclick = () => { speed = +b.dataset.s; document.querySelectorAll('.test [data-s]').forEach(x => x.classList.toggle('on', x === b)); });
+function setHero(h){
+  if (h === 'novo'){ Object.assign(HERO, {nv:1, poder:40, gold:150, en:60, hp:100, mp:40}); disc = new Set(['cid']); }
+  else { Object.assign(HERO, {nv:3, poder:128, gold:1250, en:18, hp:62, mp:30}); disc = new Set(['cid','prado','pedreira']); }
+  rota = null; here = 'cid';
+  document.querySelectorAll('.test [data-h]').forEach(x => x.classList.toggle('on', x.dataset.h === h));
+}
+document.querySelectorAll('.test [data-h]').forEach(b => b.onclick = () => { setHero(b.dataset.h); sel = 'cid'; view = 'mundo'; renderAll(); });
+
+/* atalhos na URL: #cidade #estalagem #estabulo #teleporte #bosque #rota #trancada #ilha #novo */
+document.querySelectorAll('[data-ic]').forEach(setIc);
+const hsh = location.hash.slice(1);
+if (hsh === 'novo') setHero('novo');
+if (['cidade','estalagem','estabulo','teleporte','comerciante','mercado','quadro','academia','ferreiro'].includes(hsh)){ view = 'cidade'; if (hsh !== 'cidade') selB = hsh; }
+if (hsh === 'bosque') sel = 'bosque';
+if (hsh === 'trancada') sel = 'vigia';
+if (hsh === 'ilha') sel = 'ilha';
+if (hsh === 'rota'){ sel = 'bosque'; const a = AREAS.find(x => x.id === 'bosque'); HERO.en -= a.rota.en; rota = {id:'bosque', tot:1200, fim: now() + 1200*1000*.62, en:a.rota.en}; }
+renderAll();
+</script>
+</body>
+</html>

@@ -11,9 +11,21 @@
     "primeiroPontoHabilidadeNoNivel": 2
   },
   "atributos": {
-    "ordem": ["forca", "destreza", "resistencia", "inteligencia", "vitalidade", "espirito"],
+    "ordem": [
+      "forca",
+      "destreza",
+      "resistencia",
+      "inteligencia",
+      "vitalidade",
+      "espirito"
+    ],
     "valorInicial": 5,
-    "principalPorClasse": { "paladino": "forca", "ladino": "destreza", "arqueiro": "destreza", "mago": "inteligencia" }
+    "principalPorClasse": {
+      "paladino": "forca",
+      "ladino": "destreza",
+      "arqueiro": "destreza",
+      "mago": "inteligencia"
+    }
   },
   "status": {
     "hpBase": 60,
@@ -45,33 +57,131 @@
     "refinoMaximo": 5
   },
   "raridade": [
-    { "estrelas": 1, "cor": "cinza", "multiplicador": 1.0, "statusExtras": 0, "precoNpc": 1 },
-    { "estrelas": 2, "cor": "verde", "multiplicador": 1.3, "statusExtras": 1, "precoNpc": 2 },
-    { "estrelas": 3, "cor": "azul", "multiplicador": 1.7, "statusExtras": 1, "precoNpc": 5 },
-    { "estrelas": 4, "cor": "roxo", "multiplicador": 2.2, "statusExtras": 2, "precoNpc": 12 },
-    { "estrelas": 5, "cor": "dourado", "multiplicador": 3.0, "statusExtras": 3, "precoNpc": 30 }
+    {
+      "estrelas": 1,
+      "cor": "cinza",
+      "multiplicador": 1.0,
+      "statusExtras": 0,
+      "precoNpc": 1
+    },
+    {
+      "estrelas": 2,
+      "cor": "verde",
+      "multiplicador": 1.3,
+      "statusExtras": 1,
+      "precoNpc": 2
+    },
+    {
+      "estrelas": 3,
+      "cor": "azul",
+      "multiplicador": 1.7,
+      "statusExtras": 1,
+      "precoNpc": 5
+    },
+    {
+      "estrelas": 4,
+      "cor": "roxo",
+      "multiplicador": 2.2,
+      "statusExtras": 2,
+      "precoNpc": 12
+    },
+    {
+      "estrelas": 5,
+      "cor": "dourado",
+      "multiplicador": 3.0,
+      "statusExtras": 3,
+      "precoNpc": 30
+    }
   ],
   "slots": {
-    "arma": { "status": "dano", "base": 8, "precoNpcBase": 10 },
-    "secundaria": { "status": "defesaFisica", "base": 3, "precoNpcBase": 8 },
-    "cabeca": { "status": "defesaFisica", "base": 2, "precoNpcBase": 6 },
-    "peito": { "status": "defesaFisica", "base": 4, "precoNpcBase": 8 },
-    "pernas": { "status": "defesaFisica", "base": 3, "precoNpcBase": 7 },
-    "pes": { "status": "defesaFisica", "base": 2, "precoNpcBase": 6 },
-    "maos": { "status": "defesaFisica", "base": 2, "precoNpcBase": 6 },
-    "anel": { "status": "criticoPorcento", "base": 1, "precoNpcBase": 12 },
-    "amuleto": { "status": "hpMax", "base": 15, "precoNpcBase": 12 },
-    "corpo": { "status": "defesaMagica", "base": 2, "precoNpcBase": 10 },
-    "artefato": { "status": "bonusXpPorcento", "base": 2, "precoNpcBase": 0, "naoCresce": true }
+    "arma": {
+      "status": "dano",
+      "base": 8,
+      "precoNpcBase": 10
+    },
+    "secundaria": {
+      "status": "defesaFisica",
+      "base": 3,
+      "precoNpcBase": 8
+    },
+    "cabeca": {
+      "status": "defesaFisica",
+      "base": 2,
+      "precoNpcBase": 6
+    },
+    "peito": {
+      "status": "defesaFisica",
+      "base": 4,
+      "precoNpcBase": 8
+    },
+    "pernas": {
+      "status": "defesaFisica",
+      "base": 3,
+      "precoNpcBase": 7
+    },
+    "pes": {
+      "status": "defesaFisica",
+      "base": 2,
+      "precoNpcBase": 6
+    },
+    "maos": {
+      "status": "defesaFisica",
+      "base": 2,
+      "precoNpcBase": 6
+    },
+    "anel": {
+      "status": "criticoPorcento",
+      "base": 1,
+      "precoNpcBase": 12
+    },
+    "amuleto": {
+      "status": "hpMax",
+      "base": 15,
+      "precoNpcBase": 12
+    },
+    "corpo": {
+      "status": "defesaMagica",
+      "base": 2,
+      "precoNpcBase": 10
+    },
+    "artefato": {
+      "status": "bonusXpPorcento",
+      "base": 2,
+      "precoNpcBase": 0,
+      "naoCresce": true
+    }
   },
-  "slotsDoHeroi": ["arma", "secundaria", "cabeca", "peito", "pernas", "pes", "maos", "anel1", "anel2", "amuleto", "corpo1", "corpo2", "artefato"],
+  "slotsDoHeroi": [
+    "arma",
+    "secundaria",
+    "cabeca",
+    "peito",
+    "pernas",
+    "pes",
+    "maos",
+    "anel1",
+    "anel2",
+    "amuleto",
+    "corpo1",
+    "corpo2",
+    "artefato"
+  ],
   "missoes": {
     "fatorDanoMin": 0.5,
     "fatorDanoMax": 2.0,
     "espolioSeHpZerar": 0.5,
     "pausarComHpAbaixoPadrao": 0.3,
     "pocaoAutomaticaAbaixoDe": 0.3,
-    "espacosDaFila": [{ "nivel": 1, "espacos": 1 }, { "nivel": 5, "espacos": 2 }],
+    "espacosDaFila": [
+      {
+        "nivel": 1,
+        "espacos": 1
+      },
+      {
+        "nivel": 5,
+        "espacos": 2
+      }
+    ],
     "diarioHoras": 24,
     "diarioMaxMissoes": 30
   },
@@ -89,7 +199,9 @@
     "pocaoManaPreco": 15,
     "pocaoManaCura": 20
   },
-  "bolsa": { "espacosIniciais": 20 },
+  "bolsa": {
+    "espacosIniciais": 20
+  },
   "horaDoMundo": {
     "fatorSobreUtc": 20.571428571428573,
     "_formula": "hora do mundo = hora UTC real × 3600 ÷ 175 (igual à hora de Eorzea do FFXIV)",
@@ -97,9 +209,44 @@
   },
   "habilidades": {
     "nivelMaximo": 5,
-    "barraAtivas": [{ "nivel": 1, "espacos": 2 }, { "nivel": 10, "espacos": 3 }],
-    "barraPassivas": [{ "nivel": 1, "espacos": 1 }, { "nivel": 5, "espacos": 2 }],
+    "barraAtivas": [
+      {
+        "nivel": 1,
+        "espacos": 2
+      },
+      {
+        "nivel": 10,
+        "espacos": 3
+      }
+    ],
+    "barraPassivas": [
+      {
+        "nivel": 1,
+        "espacos": 1
+      },
+      {
+        "nivel": 5,
+        "espacos": 2
+      }
+    ],
     "redistribuirPreco": 100
   },
-  "mercado": { "taxa": 0.06, "espacosDeVenda": 10 }
+  "mercado": {
+    "taxa": 0.06,
+    "espacosDeVenda": 10
+  },
+  "inicio": {
+    "_nota": "Proposta (primeiros-passos.md): Bolsa do iniciante entregue ao terminar o Primeiro recado.",
+    "bolsaDoIniciante": {
+      "ouro": 50,
+      "itens": {
+        "pocao-de-vida": 3,
+        "racao-de-viagem": 2
+      }
+    }
+  },
+  "comerciante": {
+    "_nota": "Proposta: limite por compra no Comerciante.",
+    "maxPorCompra": 99
+  }
 }

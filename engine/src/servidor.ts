@@ -1,12 +1,13 @@
 // Roteador das ações, usado pela Edge Function "acao".
 // Fica na engine (puro e testado); a Edge Function só cuida de login, banco e HTTP.
 
-import type { Classe } from './config';
+import type { Atributo, Classe } from './config';
 import { config } from './config';
 import { criarHeroi, nomeValido, CLASSES, type Avatar, type CtxAcao, type EntradaDiario, type EstadoHeroi } from './heroi';
 import {
-  ErroJogo, sincronizar, iniciarMissao, tirarDaFila, fugir, continuarFila, usarEstalagem, definirPausa,
+  ErroJogo, sincronizar, iniciarMissao, tirarDaFila, fugir, continuarFila, usarEstalagem, usarPocao, definirPausa,
 } from './acoes';
+import { equipar, desequipar, distribuirAtributos, trancar, venderItens, venderMaterial, comprar, usarItem } from './inventario';
 import { migrarSave } from './save';
 
 export type Pedido =
@@ -18,7 +19,16 @@ export type Pedido =
   | { acao: 'fugir' }
   | { acao: 'continuar' }
   | { acao: 'usar_estalagem' }
-  | { acao: 'definir_pausa'; valor: number | null };
+  | { acao: 'usar_pocao' }
+  | { acao: 'definir_pausa'; valor: number | null }
+  | { acao: 'equipar'; uid: string; slot?: string }
+  | { acao: 'desequipar'; slot: string }
+  | { acao: 'distribuir_atributos'; pontos: Partial<Record<Atributo, number>> }
+  | { acao: 'trancar'; uid: string }
+  | { acao: 'vender_itens'; uids: string[] }
+  | { acao: 'vender_material'; id: string; qtd: number }
+  | { acao: 'comprar'; id: string; qtd: number }
+  | { acao: 'usar_item'; id: string };
 
 export interface RespostaAcao {
   /** null = o jogador ainda não criou herói. */
@@ -56,7 +66,16 @@ export function processarAcao(carregado: EstadoHeroi | null, pedido: Pedido, use
     case 'fugir': r = fugir(h, ctx); break;
     case 'continuar': r = continuarFila(h, ctx); break;
     case 'usar_estalagem': r = usarEstalagem(h, ctx); break;
+    case 'usar_pocao': r = usarPocao(h, ctx); break;
     case 'definir_pausa': r = definirPausa(h, pedido.valor, ctx); break;
+    case 'equipar': r = equipar(h, String(pedido.uid), pedido.slot === undefined ? undefined : String(pedido.slot), ctx); break;
+    case 'desequipar': r = desequipar(h, String(pedido.slot), ctx); break;
+    case 'distribuir_atributos': r = distribuirAtributos(h, pedido.pontos, ctx); break;
+    case 'trancar': r = trancar(h, String(pedido.uid), ctx); break;
+    case 'vender_itens': r = venderItens(h, (pedido.uids ?? []).map(String), ctx); break;
+    case 'vender_material': r = venderMaterial(h, String(pedido.id), Number(pedido.qtd), ctx); break;
+    case 'comprar': r = comprar(h, String(pedido.id), Number(pedido.qtd), ctx); break;
+    case 'usar_item': r = usarItem(h, String(pedido.id), ctx); break;
     default: throw new ErroJogo('acao_invalida');
   }
   const mudou = JSON.stringify(r.estado) !== JSON.stringify(carregado);

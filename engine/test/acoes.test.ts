@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   criarHeroi, sincronizar, iniciarMissao, tirarDaFila, fugir, continuarFila, usarEstalagem, definirPausa,
-  leitura, nomeValido, statusDoHeroi, ErroJogo, type CtxAcao, type EstadoHeroi,
+  leitura, nomeValido, statusDoHeroi, ErroJogo, usarPocao, previsaoMissao, missao, type CtxAcao, type EstadoHeroi,
 } from '../src';
 
 const MIN = 60_000;
@@ -43,7 +43,7 @@ describe('missão do começo ao fim', () => {
     const r = sincronizar(h, ctx(MIN));
     h = r.estado;
     expect(r.diario[0]).toMatchObject({ missao: 'primeiro-recado', status: 'concluida' });
-    expect(h).toMatchObject({ nivel: 2, xp: 0, ouro: 10, pontosAtributo: 3, missoesFeitas: ['primeiro-recado'] });
+    expect(h).toMatchObject({ nivel: 2, xp: 0, ouro: 60, pontosAtributo: 3, missoesFeitas: ['primeiro-recado'] });
     expect(h.pontosHabilidade.ladino).toBe(1);
     expect(h.fila).toHaveLength(0);
     expect(erro(() => iniciarMissao(h, 'primeiro-recado', ctx(2 * MIN)))).toBe('ja_feita');
@@ -158,6 +158,36 @@ describe('estalagem', () => {
     expect(erro(() => usarEstalagem(novo(), ctx(0)))).toBe('sem_ouro');
     const h = iniciarMissao({ ...novo(), ouro: 100 }, 'recados-na-cidade', ctx(0)).estado;
     expect(erro(() => usarEstalagem(h, ctx(MIN)))).toBe('em_missao');
+  });
+});
+
+describe('poção pelo botão', () => {
+  it('cura 40, gasta 1 e não passa do máximo', () => {
+    let h: EstadoHeroi = { ...novo(), hp: { valor: 50, em: 0 }, materiais: { 'pocao-de-vida': 2 } };
+    h = usarPocao(h, ctx(0)).estado;
+    expect(leitura(h, 0).hp).toBe(90);
+    expect(h.materiais['pocao-de-vida']).toBe(1);
+    h = usarPocao(h, ctx(0)).estado;
+    expect(leitura(h, 0).hp).toBe(100);
+    expect(h.materiais['pocao-de-vida']).toBeUndefined();
+  });
+  it('sem poção, HP cheio ou em missão: não pode', () => {
+    expect(erro(() => usarPocao({ ...novo(), hp: { valor: 50, em: 0 } }, ctx(0)))).toBe('sem_pocao');
+    expect(erro(() => usarPocao({ ...novo(), materiais: { 'pocao-de-vida': 1 } }, ctx(0)))).toBe('hp_cheio');
+    const emMissao = iniciarMissao({ ...novo(), hp: { valor: 50, em: 0 }, materiais: { 'pocao-de-vida': 1 } }, 'recados-na-cidade', ctx(0)).estado;
+    expect(erro(() => usarPocao(emMissao, ctx(MIN)))).toBe('em_missao');
+  });
+});
+
+describe('previsão para você', () => {
+  it('Lobos com Poder 75 e 100 HP: perda 25–95 (já com a regeneração de 1h), risco alto', () => {
+    const p = previsaoMissao(missao('lobos-da-orla'), { poder: 75, hp: 100, hpMax: 100 });
+    expect(p.perda).toEqual([25, 95]);
+    expect(p.voltaCom).toEqual([5, 75]);
+    expect(p.risco).toBe(2);
+  });
+  it('missão sem dano: risco 0', () => {
+    expect(previsaoMissao(missao('recados-na-cidade'), { poder: 87, hp: 100, hpMax: 100 }).risco).toBe(0);
   });
 });
 

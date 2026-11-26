@@ -25,7 +25,22 @@ export type CodigoErro =
   | 'nome_invalido'
   | 'nome_em_uso'
   | 'classe_invalida'
-  | 'acao_invalida';
+  | 'acao_invalida'
+  | 'sem_pocao'
+  | 'hp_cheio'
+  | 'item_inexistente'
+  | 'ja_equipado'
+  | 'outra_classe'
+  | 'slot_errado'
+  | 'slot_vazio'
+  | 'bolsa_cheia'
+  | 'sem_pontos'
+  | 'trancado'
+  | 'sem_qtd'
+  | 'nao_vende'
+  | 'ja_tem'
+  | 'energia_cheia'
+  | 'mp_cheio';
 
 export class ErroJogo extends Error {
   constructor(public codigo: CodigoErro) {
@@ -118,6 +133,14 @@ function resolver(h: EstadoHeroi, run: MissaoNaFila, ctx: CtxAcao): EntradaDiari
     } else addMaterial(h, e.item, e.qtd);
   }
 
+  // Bolsa do iniciante: entregue ao terminar a missão do tutorial (proposta, primeiros-passos.md).
+  let bolsaDoIniciante = false;
+  if (m.tutorial && !h.missoesFeitas.includes(m.id)) {
+    const b = A.inicio.bolsaDoIniciante;
+    h.ouro += b.ouro;
+    for (const [id, qtd] of Object.entries(b.itens)) addMaterial(h, id, qtd);
+    bolsaDoIniciante = true;
+  }
   if (m.soUmaVez && !h.missoesFeitas.includes(m.id)) h.missoesFeitas.push(m.id);
   h.fila = h.fila.filter((f) => f.uid !== run.uid);
 
@@ -127,7 +150,7 @@ function resolver(h: EstadoHeroi, run: MissaoNaFila, ctx: CtxAcao): EntradaDiari
     status: res.status,
     iniciadaEm: run.iniciadaEm!,
     terminadaEm: run.terminaEm!,
-    resultado: { ...res, nivelAntes, nivelDepois: h.nivel, perdidoBolsaCheia },
+    resultado: { ...res, nivelAntes, nivelDepois: h.nivel, perdidoBolsaCheia, bolsaDoIniciante },
   };
 }
 
@@ -232,6 +255,19 @@ export function usarEstalagem(estado: EstadoHeroi, ctx: CtxAcao): ResultadoAcao 
   h.ouro -= A.cura.estalagemPreco;
   h.hp = gravar(s.hpMax, ctx.agora);
   h.mp = gravar(s.mpMax, ctx.agora);
+  return { estado: h, diario };
+}
+
+/** Bebe uma Poção de Vida pelo botão. Na missão o herói bebe sozinho; aqui só fora dela. */
+export function usarPocao(estado: EstadoHeroi, ctx: CtxAcao): ResultadoAcao {
+  const { estado: h, diario } = sincronizar(estado, ctx);
+  if (emAndamento(h)) throw new ErroJogo('em_missao');
+  if ((h.materiais[POCAO] ?? 0) <= 0) throw new ErroJogo('sem_pocao');
+  const hpMax = statusDoHeroi(h).hpMax;
+  const atual = hpAtual(h.hp, hpMax, ctx.agora);
+  if (atual >= hpMax) throw new ErroJogo('hp_cheio');
+  h.hp = gravar(Math.min(hpMax, atual + A.cura.pocaoVidaCura), ctx.agora);
+  addMaterial(h, POCAO, -1);
   return { estado: h, diario };
 }
 

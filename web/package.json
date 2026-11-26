@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:artefato": "tsc --noEmit && VITE_ARTEFATO=1 vite build --base ./ --outDir dist-artefato"
   },
   "dependencies": {
     "@hero/engine": "*",

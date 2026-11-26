@@ -156,6 +156,32 @@ export function previsaoHp(m: MissaoCfg, h: Pick<HeroiNaMissao, 'poder' | 'hpPer
   return [Math.round(m.hp[0] * f), Math.round(m.hp[1] * f)];
 }
 
+/** Risco da "Previsão para você": 0 nenhum · 1 baixo · 2 alto · 3 pode cair · 4 cai. */
+export type Risco = 0 | 1 | 2 | 3 | 4;
+
+/**
+ * Previsão para a tela (mesma conta do mockup Missões v2): faixa de HP perdido já descontando
+ * a regeneração da missão, e com quanto HP o herói volta.
+ * "Alto" = perda máxima de metade do HP máx. ou mais (regra de tela, não de balanceamento).
+ */
+export function previsaoMissao(m: MissaoCfg, h: { poder: number; hpPerdido?: number; hp: number; hpMax: number }) {
+  const [a, b] = previsaoHp(m, h);
+  const reg = R.hpPorHora * (m.duracaoMin / 60);
+  const hp = Math.floor(h.hp);
+  const lo = Math.max(0, Math.round(a - reg));
+  const hi = Math.max(0, Math.round(b - reg));
+  let risco: Risco = 0;
+  if (lo >= hp && hi > 0) risco = 4;
+  else if (hi >= hp) risco = 3;
+  else if (hi >= h.hpMax * 0.5) risco = 2;
+  else if (hi > 0) risco = 1;
+  return {
+    perda: [Math.min(lo, hp), Math.min(hi, hp)] as [number, number],
+    voltaCom: [Math.max(0, hp - hi), Math.min(h.hpMax, hp - lo)] as [number, number],
+    risco,
+  };
+}
+
 export interface HeroiParaRequisito {
   nivel: number;
   energia: number;

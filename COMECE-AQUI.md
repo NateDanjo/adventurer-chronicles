@@ -1,32 +1,28 @@
-# Comece aqui, Nate 🗡️
+# Comece aqui, Nate ⚔️
 
-## 1. Sua parte (uma vez só)
-1. Instale o **Node.js** (versão LTS) e o **Git**.
-2. Crie conta no **GitHub** e no **Supabase** (plano grátis).
-3. No Supabase, crie um projeto chamado `hero-chronicle`. Região: São Paulo. Guarde a senha do banco num lugar seguro.
-4. Abra esta pasta (`Desktop\RPG\hero-chronicle`) no Claude Code.
+## Rodar o jogo no seu PC (modo local)
+1. Na pasta `adventurer-chronicles`, rode `npm run dev`.
+2. Abra `http://localhost:3000/?local`.
+3. Barra **TESTE**: `1× / 60× / 600×` acelera, `+1h` e `+8h` pulam o tempo, `↺` apaga o herói local.
 
-Não cole chaves nem senhas no chat. Quando o Claude Code pedir, ele vai criar o arquivo `.env.local` e te dizer onde colar.
+Servidor de verdade recebendo as ações novas: `npm run servidor:publicar`.
 
-## 2. Primeiro prompt (copie e cole no Claude Code)
+## Prompt-modelo para um chat novo (gasta pouco token)
+Copie, troque o que está entre < >:
 
 ```
-Oi! Leia o CLAUDE.md e todos os arquivos de docs/ antes de começar.
-Depois faça o Marco 1 (Base):
-- git init + monorepo com npm workspaces (engine, web)
-- engine/ em TypeScript puro com Vitest; já com um teste que lê config/herois-teste.json
-- web/ com Vite + React + TypeScript + Zustand, uma tela vazia em 1920×1080 com a barra de navegação no estilo dos mockups (pegue o CSS de mockups/Missoes-PC.html)
-- script em scripts/ que copia as artes de ../Arts para web/public/assets convertendo para WebP
-- Supabase ligado pelo .env.local (me diga exatamente onde pegar a URL e a chave anon no painel) e login por e-mail funcionando
-- me explique como publicar no Netlify
-No fim, me diga em passos curtos como eu testo tudo isso.
+Tarefa: <o que fazer, 1-2 frases>
+Tela: <missoes | loja | home | ... ou "nenhuma">
+Leia só: docs/regras.md, docs/estado.md e docs/telas/<tela>.md.
+No fim: atualize docs/estado.md e faça commit.
 ```
 
-## 3. Depois do Marco 1
-Peça um marco por vez ("Faça o Marco 2"), na ordem do CLAUDE.md. Ao fim de cada um, teste e diga o que mudar.
+## Dicas para economizar
+- Um assunto por chat. Chat muito longo = abra outro com o prompt-modelo.
+- Não precisa pedir print: abra o mockup ou o jogo no navegador.
+- Mudou uma regra? Peça "atualize docs/regras.md". Assim ela vale pra todo chat.
 
-## O que tem aqui
-- `CLAUDE.md`: regras que o Claude Code lê sozinho toda vez.
-- `docs/`: cópia dos docs do Projeto "RPG" do claude.ai (26/11/2026).
-- `mockups/`: os HTML dos mockups (referência visual).
-- `config/`: números das planilhas em JSON (Fase 1). Se mudar a planilha, peça para atualizar o JSON.
+## Onde fica cada coisa
+- `docs/`: regras e decisões (única fonte de verdade).
+- `mockups/`: HTML das telas (abra no navegador). Prints ficam em `..\Design\Prints`.
+- `config/`: números do jogo. Mudou a planilha, peça para atualizar o JSON.

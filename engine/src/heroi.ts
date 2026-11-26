@@ -50,7 +50,7 @@ export interface EntradaDiario {
   status: 'concluida' | 'hp_zerou' | 'fugiu';
   iniciadaEm: number;
   terminadaEm: number;
-  resultado: (ResultadoMissao & { nivelAntes: number; nivelDepois: number; perdidoBolsaCheia: { item: string; qtd: number }[] }) | null;
+  resultado: (ResultadoMissao & { nivelAntes: number; nivelDepois: number; perdidoBolsaCheia: { item: string; qtd: number }[]; bolsaDoIniciante?: boolean }) | null;
 }
 
 export interface EstadoHeroi {
