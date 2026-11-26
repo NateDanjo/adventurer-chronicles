@@ -7,6 +7,8 @@ import { calcularStatus, atributosIniciais, type Status } from './status';
 import { gravar, type ValorNoTempo } from './regen';
 import { SAVE_VERSION } from './save';
 import type { ResultadoMissao } from './missao';
+import type { OficioId } from './config';
+import { oficiosIniciais, type CraftNaFila, type NivelOficio } from './oficina';
 
 export type Avatar = 'masculino' | 'feminino';
 
@@ -80,6 +82,12 @@ export interface EstadoHeroi {
   itens: ItemNaBolsa[];
   materiais: Record<string, number>;
   fila: MissaoNaFila[];
+  /** Nível e XP de cada ofício da Oficina. */
+  oficios: Record<OficioId, NivelOficio>;
+  /** Receitas que o herói tem (o Mestre faz sem precisar do nível). */
+  receitas: string[];
+  /** Fila da oficina (a 1ª está sendo feita). */
+  oficina: CraftNaFila[];
   /** Controle de concorrência: sobe 1 a cada gravação. */
   rev: number;
 }
@@ -137,6 +145,9 @@ export function criarHeroi(
     missoesFeitas: [],
     materiais: {},
     fila: [],
+    oficios: oficiosIniciais(),
+    receitas: [],
+    oficina: [],
     rev: 0,
   };
 }

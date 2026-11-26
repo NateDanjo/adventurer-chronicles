@@ -1,7 +1,8 @@
 // Ações do jogo. Cada ação recebe o estado salvo + a hora do SERVIDOR e devolve o estado novo.
 // Antes de toda ação, sincronizar() resolve as missões que já terminaram e anda a fila.
 
-import { config, missao as missaoCfg, type MissaoCfg } from './config';
+import { config, missao as missaoCfg, receita as receitaCfg, type MissaoCfg } from './config';
+import { ehEquipamento, ganharXpOficio, comecarCraft } from './oficina';
 import { calcularMissao, duracaoMs, travaDaMissao, type MotivoTrava } from './missao';
 import { ganharXp } from './nivel';
 import { energiaAtual, gravar, hpAtual, mpAtual } from './regen';
@@ -40,7 +41,13 @@ export type CodigoErro =
   | 'nao_vende'
   | 'ja_tem'
   | 'energia_cheia'
-  | 'mp_cheio';
+  | 'mp_cheio'
+  | 'receita_inexistente'
+  | 'nivel_oficio'
+  | 'sem_receita'
+  | 'sem_material'
+  | 'fila_oficina_cheia'
+  | 'fora_da_oficina';
 
 export class ErroJogo extends Error {
   constructor(public codigo: CodigoErro) {
@@ -67,7 +74,7 @@ export function espacosDaFila(nivel: number): number {
 const ferramentas = (h: EstadoHeroi) => config.ferramentas.filter((f) => (h.materiais[f.id] ?? 0) > 0).map((f) => f.id);
 const emAndamento = (h: EstadoHeroi) => h.fila.find((f) => f.status === 'andamento');
 const naFila = (h: EstadoHeroi) => h.fila.filter((f) => f.status === 'fila').sort((a, b) => a.posicao - b.posicao);
-const ocupacaoBolsa = (h: EstadoHeroi) => h.itens.filter((i) => !i.slot).length;
+export const ocupacaoBolsa = (h: EstadoHeroi) => h.itens.filter((i) => !i.slot).length;
 
 function tirarSnapshot(h: EstadoHeroi, em: number): Snapshot {
   const s = statusDoHeroi(h);
@@ -97,7 +104,7 @@ function andarFila(h: EstadoHeroi, em: number) {
   comecar(h, prox, em);
 }
 
-function addMaterial(h: EstadoHeroi, id: string, qtd: number) {
+export function addMaterial(h: EstadoHeroi, id: string, qtd: number) {
   const n = (h.materiais[id] ?? 0) + qtd;
   if (n > 0) h.materiais[id] = n;
   else delete h.materiais[id];
@@ -156,15 +163,34 @@ function resolver(h: EstadoHeroi, run: MissaoNaFila, ctx: CtxAcao): EntradaDiari
 
 // ---------- ações ----------
 
-/** Resolve tudo o que já terminou até `ctx.agora` e anda a fila (é o "coletar"). */
+/** Entrega o craft da vez da oficina e começa o próximo. Equipamento vai para a bolsa mesmo cheia (proposta: craft nunca se perde). */
+function resolverCraft(h: EstadoHeroi, ctx: CtxAcao) {
+  const c = h.oficina.shift()!;
+  const r = receitaCfg(c.receita);
+  if (c.quem === 'voce') h.oficios[r.oficio] = (({ nivel, xp }) => ({ nivel, xp }))(ganharXpOficio(h.oficios[r.oficio], r.xp * c.qtd));
+  const total = r.qtd * c.qtd;
+  if (ehEquipamento(r.resultado)) {
+    for (let u = 0; u < total; u++) h.itens.push({ uid: ctx.gerarId(), item: r.resultado, nivel: 1, refino: 0, trancado: false, slot: null, obtidoEm: c.terminaEm! });
+  } else addMaterial(h, r.resultado, total);
+  const prox = h.oficina[0];
+  if (prox) comecarCraft(prox, c.terminaEm!);
+}
+
+/** Resolve tudo o que já terminou até `ctx.agora`, em ordem de tempo, e anda as filas (é o "coletar"). */
 export function sincronizar(estado: EstadoHeroi, ctx: CtxAcao): ResultadoAcao {
   const h = structuredClone(estado);
   const diario: EntradaDiario[] = [];
-  for (let guarda = 0; guarda < 1000; guarda++) {
+  for (let guarda = 0; guarda < 2000; guarda++) {
     const run = emAndamento(h);
-    if (!run || run.terminaEm! > ctx.agora) break;
-    diario.push(resolver(h, run, ctx));
-    andarFila(h, run.terminaEm!);
+    const fimMissao = run && run.terminaEm! <= ctx.agora ? run.terminaEm! : Infinity;
+    const craft = h.oficina[0];
+    const fimCraft = craft && craft.terminaEm! <= ctx.agora ? craft.terminaEm! : Infinity;
+    if (fimMissao === Infinity && fimCraft === Infinity) break;
+    if (fimCraft < fimMissao) resolverCraft(h, ctx);
+    else {
+      diario.push(resolver(h, run!, ctx));
+      andarFila(h, run!.terminaEm!);
+    }
   }
   return { estado: h, diario };
 }

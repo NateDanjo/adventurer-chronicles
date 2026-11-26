@@ -9,6 +9,8 @@ import {
 } from './acoes';
 import { equipar, desequipar, distribuirAtributos, trancar, venderItens, venderMaterial, comprar, usarItem } from './inventario';
 import { migrarSave } from './save';
+import { criarItem, cancelarCraft } from './acoesOficina';
+import type { QuemFaz } from './oficina';
 
 export type Pedido =
   | { acao: 'estado' }
@@ -28,7 +30,9 @@ export type Pedido =
   | { acao: 'vender_itens'; uids: string[] }
   | { acao: 'vender_material'; id: string; qtd: number }
   | { acao: 'comprar'; id: string; qtd: number }
-  | { acao: 'usar_item'; id: string };
+  | { acao: 'usar_item'; id: string }
+  | { acao: 'criar_item'; receita: string; qtd: number; quem: QuemFaz }
+  | { acao: 'cancelar_craft'; uid: string };
 
 export interface RespostaAcao {
   /** null = o jogador ainda não criou herói. */
@@ -76,6 +80,8 @@ export function processarAcao(carregado: EstadoHeroi | null, pedido: Pedido, use
     case 'vender_material': r = venderMaterial(h, String(pedido.id), Number(pedido.qtd), ctx); break;
     case 'comprar': r = comprar(h, String(pedido.id), Number(pedido.qtd), ctx); break;
     case 'usar_item': r = usarItem(h, String(pedido.id), ctx); break;
+    case 'criar_item': r = criarItem(h, String(pedido.receita), Number(pedido.qtd), pedido.quem, ctx); break;
+    case 'cancelar_craft': r = cancelarCraft(h, String(pedido.uid), ctx); break;
     default: throw new ErroJogo('acao_invalida');
   }
   const mudou = JSON.stringify(r.estado) !== JSON.stringify(carregado);

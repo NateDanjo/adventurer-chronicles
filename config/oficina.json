@@ -1,0 +1,433 @@
+{
+ "_fonte": "Mockup Oficina v1.1 (docs/telas/oficina.md). Valores de exemplo, aguardando aprovação do Nate. Proposta: arco longo, cajado e espada de ferro com os mesmos números da adaga de ferro.",
+ "fila": {
+  "espacos": 2,
+  "maxPorPedido": 20
+ },
+ "nivelMaximo": 10,
+ "xpPorNivel": [
+  40,
+  70,
+  100,
+  140,
+  190,
+  250,
+  320,
+  400,
+  500
+ ],
+ "oficios": [
+  {
+   "id": "ferreiro",
+   "nome": "Ferreiro",
+   "icone": "bigorna",
+   "categorias": [
+    "Armadura",
+    "Armas",
+    "Acessórios",
+    "Ferramentas"
+   ]
+  },
+  {
+   "id": "alquimista",
+   "nome": "Alquimista",
+   "icone": "frasco",
+   "categorias": []
+  },
+  {
+   "id": "cozinheiro",
+   "nome": "Cozinheiro",
+   "icone": "panela",
+   "categorias": []
+  },
+  {
+   "id": "curtidor",
+   "nome": "Curtidor",
+   "icone": "pele",
+   "categorias": []
+  }
+ ],
+ "receitas": [
+  {
+   "id": "picareta",
+   "oficio": "ferreiro",
+   "resultado": "picareta",
+   "qtd": 1,
+   "nivel": 1,
+   "materiais": {
+    "minerio-de-cobre": 4,
+    "tora-de-carvalho": 2
+   },
+   "ouro": 20,
+   "minutos": 10,
+   "xp": 10,
+   "taxaMestre": 20,
+   "categoria": "Ferramentas"
+  },
+  {
+   "id": "machado",
+   "oficio": "ferreiro",
+   "resultado": "machado",
+   "qtd": 1,
+   "nivel": 1,
+   "materiais": {
+    "minerio-de-cobre": 4,
+    "tora-de-carvalho": 2
+   },
+   "ouro": 20,
+   "minutos": 10,
+   "xp": 10,
+   "taxaMestre": 20,
+   "categoria": "Ferramentas"
+  },
+  {
+   "id": "foice",
+   "oficio": "ferreiro",
+   "resultado": "foice",
+   "qtd": 1,
+   "nivel": 2,
+   "materiais": {
+    "minerio-de-cobre": 3,
+    "tora-de-carvalho": 2
+   },
+   "ouro": 20,
+   "minutos": 10,
+   "xp": 10,
+   "taxaMestre": 20,
+   "categoria": "Ferramentas"
+  },
+  {
+   "id": "anel-de-cobre",
+   "oficio": "ferreiro",
+   "resultado": "anel-de-cobre",
+   "qtd": 1,
+   "nivel": 3,
+   "materiais": {
+    "minerio-de-cobre": 6
+   },
+   "ouro": 30,
+   "minutos": 20,
+   "xp": 18,
+   "taxaMestre": 30,
+   "categoria": "Acessórios"
+  },
+  {
+   "id": "elmo-de-cobre",
+   "oficio": "ferreiro",
+   "resultado": "elmo-de-cobre",
+   "qtd": 1,
+   "nivel": 3,
+   "materiais": {
+    "minerio-de-cobre": 8
+   },
+   "ouro": 40,
+   "minutos": 30,
+   "xp": 25,
+   "taxaMestre": 40,
+   "categoria": "Armadura"
+  },
+  {
+   "id": "botas-de-cobre",
+   "oficio": "ferreiro",
+   "resultado": "botas-de-cobre",
+   "qtd": 1,
+   "nivel": 3,
+   "materiais": {
+    "minerio-de-cobre": 8
+   },
+   "ouro": 40,
+   "minutos": 30,
+   "xp": 25,
+   "taxaMestre": 40,
+   "categoria": "Armadura"
+  },
+  {
+   "id": "grevas-de-cobre",
+   "oficio": "ferreiro",
+   "resultado": "grevas-de-cobre",
+   "qtd": 1,
+   "nivel": 4,
+   "materiais": {
+    "minerio-de-cobre": 8
+   },
+   "ouro": 40,
+   "minutos": 30,
+   "xp": 25,
+   "taxaMestre": 40,
+   "categoria": "Armadura"
+  },
+  {
+   "id": "peitoral-de-cobre",
+   "oficio": "ferreiro",
+   "resultado": "peitoral-de-cobre",
+   "qtd": 1,
+   "nivel": 5,
+   "materiais": {
+    "minerio-de-cobre": 8
+   },
+   "ouro": 40,
+   "minutos": 30,
+   "xp": 30,
+   "taxaMestre": 40,
+   "categoria": "Armadura"
+  },
+  {
+   "id": "adaga-de-cobre",
+   "oficio": "ferreiro",
+   "resultado": "adaga-de-cobre",
+   "qtd": 1,
+   "nivel": 4,
+   "materiais": {
+    "minerio-de-cobre": 10
+   },
+   "ouro": 60,
+   "minutos": 40,
+   "xp": 30,
+   "taxaMestre": 60,
+   "categoria": "Armas"
+  },
+  {
+   "id": "espada-de-cobre",
+   "oficio": "ferreiro",
+   "resultado": "espada-de-cobre",
+   "qtd": 1,
+   "nivel": 4,
+   "materiais": {
+    "minerio-de-cobre": 10
+   },
+   "ouro": 60,
+   "minutos": 40,
+   "xp": 30,
+   "taxaMestre": 60,
+   "categoria": "Armas"
+  },
+  {
+   "id": "arco-de-carvalho",
+   "oficio": "ferreiro",
+   "resultado": "arco-de-carvalho",
+   "qtd": 1,
+   "nivel": 5,
+   "materiais": {
+    "tora-de-carvalho": 8,
+    "minerio-de-cobre": 2
+   },
+   "ouro": 60,
+   "minutos": 40,
+   "xp": 30,
+   "taxaMestre": 60,
+   "categoria": "Armas"
+  },
+  {
+   "id": "cajado-de-carvalho",
+   "oficio": "ferreiro",
+   "resultado": "cajado-de-carvalho",
+   "qtd": 1,
+   "nivel": 5,
+   "materiais": {
+    "tora-de-carvalho": 8,
+    "minerio-de-cobre": 2
+   },
+   "ouro": 60,
+   "minutos": 40,
+   "xp": 30,
+   "taxaMestre": 60,
+   "categoria": "Armas"
+  },
+  {
+   "id": "elmo-de-ferro",
+   "oficio": "ferreiro",
+   "resultado": "elmo-de-ferro",
+   "qtd": 1,
+   "nivel": 8,
+   "materiais": {
+    "minerio-de-ferro": 8
+   },
+   "ouro": 120,
+   "minutos": 60,
+   "xp": 45,
+   "taxaMestre": 120,
+   "categoria": "Armadura"
+  },
+  {
+   "id": "botas-de-ferro",
+   "oficio": "ferreiro",
+   "resultado": "botas-de-ferro",
+   "qtd": 1,
+   "nivel": 8,
+   "materiais": {
+    "minerio-de-ferro": 8
+   },
+   "ouro": 120,
+   "minutos": 60,
+   "xp": 45,
+   "taxaMestre": 120,
+   "categoria": "Armadura"
+  },
+  {
+   "id": "grevas-de-ferro",
+   "oficio": "ferreiro",
+   "resultado": "grevas-de-ferro",
+   "qtd": 1,
+   "nivel": 9,
+   "materiais": {
+    "minerio-de-ferro": 8
+   },
+   "ouro": 120,
+   "minutos": 60,
+   "xp": 45,
+   "taxaMestre": 120,
+   "categoria": "Armadura"
+  },
+  {
+   "id": "peitoral-de-ferro",
+   "oficio": "ferreiro",
+   "resultado": "peitoral-de-ferro",
+   "qtd": 1,
+   "nivel": 10,
+   "materiais": {
+    "minerio-de-ferro": 8
+   },
+   "ouro": 120,
+   "minutos": 60,
+   "xp": 50,
+   "taxaMestre": 120,
+   "categoria": "Armadura"
+  },
+  {
+   "id": "anel-de-ferro",
+   "oficio": "ferreiro",
+   "resultado": "anel-de-ferro",
+   "qtd": 1,
+   "nivel": 9,
+   "materiais": {
+    "minerio-de-ferro": 6
+   },
+   "ouro": 90,
+   "minutos": 40,
+   "xp": 40,
+   "taxaMestre": 90,
+   "categoria": "Acessórios"
+  },
+  {
+   "id": "adaga-de-ferro",
+   "oficio": "ferreiro",
+   "resultado": "adaga-de-ferro",
+   "qtd": 1,
+   "nivel": 10,
+   "materiais": {
+    "minerio-de-ferro": 10,
+    "minerio-de-cobre": 4
+   },
+   "ouro": 150,
+   "minutos": 80,
+   "xp": 60,
+   "taxaMestre": 150,
+   "categoria": "Armas"
+  },
+  {
+   "id": "espada-de-ferro",
+   "oficio": "ferreiro",
+   "resultado": "espada-de-ferro",
+   "qtd": 1,
+   "nivel": 10,
+   "materiais": {
+    "minerio-de-ferro": 10,
+    "minerio-de-cobre": 4
+   },
+   "ouro": 150,
+   "minutos": 80,
+   "xp": 60,
+   "taxaMestre": 150,
+   "categoria": "Armas"
+  },
+  {
+   "id": "arco-longo",
+   "oficio": "ferreiro",
+   "resultado": "arco-longo",
+   "qtd": 1,
+   "nivel": 10,
+   "materiais": {
+    "tora-de-carvalho": 8,
+    "minerio-de-ferro": 6
+   },
+   "ouro": 150,
+   "minutos": 80,
+   "xp": 60,
+   "taxaMestre": 150,
+   "categoria": "Armas"
+  },
+  {
+   "id": "cajado-de-ferro",
+   "oficio": "ferreiro",
+   "resultado": "cajado-de-ferro",
+   "qtd": 1,
+   "nivel": 10,
+   "materiais": {
+    "tora-de-carvalho": 8,
+    "minerio-de-ferro": 6
+   },
+   "ouro": 150,
+   "minutos": 80,
+   "xp": 60,
+   "taxaMestre": 150,
+   "categoria": "Armas"
+  },
+  {
+   "id": "pocao-de-vida",
+   "oficio": "alquimista",
+   "resultado": "pocao-de-vida",
+   "qtd": 1,
+   "nivel": 1,
+   "materiais": {
+    "erva-curativa": 2
+   },
+   "ouro": 0,
+   "minutos": 5,
+   "xp": 6,
+   "taxaMestre": 5
+  },
+  {
+   "id": "pocao-de-mana",
+   "oficio": "alquimista",
+   "resultado": "pocao-de-mana",
+   "qtd": 1,
+   "nivel": 2,
+   "materiais": {
+    "essencia-de-slime": 2,
+    "erva-curativa": 1
+   },
+   "ouro": 0,
+   "minutos": 5,
+   "xp": 8,
+   "taxaMestre": 5
+  },
+  {
+   "id": "racao-de-viagem",
+   "oficio": "cozinheiro",
+   "resultado": "racao-de-viagem",
+   "qtd": 1,
+   "nivel": 1,
+   "materiais": {
+    "peixe-do-lago": 2
+   },
+   "ouro": 0,
+   "minutos": 10,
+   "xp": 8,
+   "taxaMestre": 8
+  },
+  {
+   "id": "couro-curtido",
+   "oficio": "curtidor",
+   "resultado": "couro-curtido",
+   "qtd": 1,
+   "nivel": 1,
+   "materiais": {
+    "pele-de-lobo": 3
+   },
+   "ouro": 0,
+   "minutos": 15,
+   "xp": 8,
+   "taxaMestre": 10
+  }
+ ]
+}

@@ -8,7 +8,7 @@ import { IMG, Medal } from '../ui/icones';
 import { fmtRelogio, num } from '../ui/comum';
 
 /** Abas que ainda não existem no protótipo. */
-const EM_BREVE: AbaId[] = ['oficina', 'mapa', 'habilidades'];
+const EM_BREVE: AbaId[] = ['mapa', 'habilidades'];
 
 export default function Nav() {
   const { aba, setAba, jornadaAberta, setJornada } = useJogo();
@@ -16,7 +16,7 @@ export default function Nav() {
   if (!heroi) {
     return (
       <nav>
-        <div className="esq-nav"><div className="brand">Hero Chronicle</div>{modoLocal && <TesteTempo />}</div>
+        <div className="esq-nav"><div className="brand">Adventurer Chronicles</div>{modoLocal && <TesteTempo />}</div>
         <div className="tabs"><span className="novo-heroi">NOVO HERÓI · REGIÃO 1</span></div>
         <div className="navr" />
       </nav>
@@ -30,7 +30,7 @@ export default function Nav() {
 
   return (
     <nav>
-      <div className="esq-nav"><div className="brand">Hero Chronicle</div>{modoLocal && <TesteTempo />}</div>
+      <div className="esq-nav"><div className="brand">Adventurer Chronicles</div>{modoLocal && <TesteTempo />}</div>
       <div className="tabs">
         {ABAS.map((a) => {
           const off = EM_BREVE.includes(a.id);

@@ -53,6 +53,7 @@ const ARTE: Record<string, string> = {
   'pocao-de-vida': `${B}assets/consumiveis/pocao-hp.webp`,
   'pocao-de-mana': `${B}assets/consumiveis/pocao-mp.webp`,
   'racao-de-viagem': `${B}assets/hud/energia.webp`,
+  'couro-curtido': `${M}/coleta/couro.webp`,
 };
 
 export const arteDe = (id: string): string | null => ARTE[id] ?? null;

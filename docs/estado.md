@@ -18,6 +18,7 @@
 
 ## Código
 - Marcos no `CLAUDE.md`. O que já foi feito: ver `git log`.
+- 26/11: **Oficina** no jogo (Marco 6): engine (`oficina.ts`, `acoesOficina.ts`, save v2), `config/oficina.json`, tela, aviso de craft pronto e migração `20261126220000_oficina.sql`. Nome trocado para Adventurer Chronicles (título, login, barra).
 
 ## Checklist de design
 - [x] Planilha de dados · Bem-vindo de volta · Home · Criar herói · Oficina (craft)
@@ -34,8 +35,10 @@
 - Nome da Cidade 1 e das áreas; nome final do Crystal.
 - Para que serve a hora do mundo além de ambientação.
 - Materiais no topo: resumo ou some.
+- Oficina: de onde vêm as receitas do Mestre (hoje ninguém tem; botão fica "Sem receita").
+- Oficina: craft pronto com bolsa cheia entra mesmo assim (proposta); números de arco longo, cajado e espada de ferro copiados da adaga de ferro.
 
 ## Próximo passo
-- Trocar "Hero Chronicle" por "Adventurer Chronicles" no código (título da página, textos da tela, marca na barra).
+- Publicar o servidor com a Oficina: `npm run servidor:publicar` (sobe a migração nova e a função).
 - Ajustar sets para 5 peças (bônus, Def. total e `config/itens.json`).
 - Depois: aprovar as telas acima, uma por chat.

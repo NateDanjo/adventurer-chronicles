@@ -9,7 +9,8 @@
     { "id": "minerio-de-ferro", "nome": "Minério de ferro", "tipo": "mineracao", "vende": 10, "compra": null },
     { "id": "erva-curativa", "nome": "Erva curativa", "tipo": "botanica", "vende": 4, "compra": null },
     { "id": "tora-de-carvalho", "nome": "Tora de carvalho", "tipo": "madeira", "vende": 4, "compra": null },
-    { "id": "peixe-do-lago", "nome": "Peixe do lago", "tipo": "pesca", "vende": 8, "compra": null }
+    { "id": "peixe-do-lago", "nome": "Peixe do lago", "tipo": "pesca", "vende": 8, "compra": null },
+    { "id": "couro-curtido", "nome": "Couro curtido", "tipo": "oficina", "vende": 30, "compra": null }
   ],
   "consumiveis": [
     { "id": "pocao-de-vida", "nome": "Poção de Vida", "tipo": "pocao", "vende": 5, "compra": 15, "efeito": { "hp": 40 }, "automatica": "hp abaixo de 30%" },

@@ -1,13 +1,16 @@
 // Todo save tem save_version. Quando o formato mudar, suba a versão
 // e adicione um passo em MIGRACOES que converte da versão anterior.
 
-export const SAVE_VERSION = 1;
+import { oficiosIniciais } from './oficina';
+
+export const SAVE_VERSION = 2;
 
 type Save = { save_version: number; [campo: string]: unknown };
 
 /** MIGRACOES[n] converte um save da versão n para n + 1. */
 const MIGRACOES: Record<number, (s: Save) => Save> = {
-  // exemplo futuro: 1: (s) => ({ ...s, campoNovo: 0, save_version: 2 }),
+  // v2: Oficina (níveis dos ofícios, receitas e fila de craft).
+  1: (s) => ({ ...s, oficios: oficiosIniciais(), receitas: [], oficina: [], save_version: 2 }),
 };
 
 export function migrarSave(save: Save): Save {

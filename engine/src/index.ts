@@ -11,3 +11,5 @@ export * from './heroi';
 export * from './acoes';
 export * from './inventario';
 export * from './servidor';
+export * from './oficina';
+export * from './acoesOficina';

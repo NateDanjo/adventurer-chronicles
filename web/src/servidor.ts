@@ -44,6 +44,12 @@ export const MENSAGENS: Record<string, string> = {
   energia_cheia: 'Energia cheia.',
   mp_cheio: 'MP cheio.',
   valor_invalido: 'Valor inválido.',
+  receita_inexistente: 'Receita não existe.',
+  nivel_oficio: 'Nível do ofício baixo.',
+  sem_receita: 'Sem receita.',
+  sem_material: 'Falta material.',
+  fila_oficina_cheia: 'Fila cheia.',
+  fora_da_oficina: 'Já terminou.',
 };
 
 export class ErroServidor extends Error {

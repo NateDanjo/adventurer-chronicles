@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import type { Session } from '@supabase/supabase-js';
-import type { EntradaDiario, EstadoHeroi, Pedido } from '@hero/engine';
+import { config, type EntradaDiario, type EstadoHeroi, type Pedido } from '@hero/engine';
 import { acao, ErroServidor, type RespostaServidor } from './servidor';
 
 export const ABAS = [
@@ -47,7 +47,12 @@ type Estado = {
   /** Janela "Bem-vindo de volta" (compacto = só subiu de nível jogando). */
   bemVindo: { entradas: EntradaDiario[]; compacto: boolean; fora: number } | null;
   setBemVindo: (v: Estado['bemVindo']) => void;
+  /** Aviso no canto do último craft pronto (nivel = novo nível do ofício, se subiu). */
+  craftPronto: CraftPronto | null;
+  setCraftPronto: (v: CraftPronto | null) => void;
 };
+
+export type CraftPronto = { receita: string; qtd: number; quem: 'voce' | 'mestre'; nivel: number | null };
 
 const K_VISTO = 'hc-visto';
 
@@ -79,6 +84,16 @@ export const useJogo = create<Estado>((set, get) => ({
       } else if (subiu && !get().bemVindo) {
         set({ bemVindo: { entradas: r.diario, compacto: true, fora: 0 } });
       }
+      // Oficina: o que saiu da fila sem ser cancelado ficou pronto.
+      const antes = get().heroi;
+      const cancelado = p.acao === 'cancelar_craft' ? p.uid : null;
+      const prontos = (antes?.oficina ?? []).filter((c) => c.uid !== cancelado && !r.heroi?.oficina?.some((n) => n.uid === c.uid));
+      if (prontos.length && r.heroi) {
+        const c = prontos[prontos.length - 1];
+        const of = config.oficina.receitas.find((x) => x.id === c.receita)?.oficio;
+        const nv = of ? r.heroi.oficios[of].nivel : 0;
+        set({ craftPronto: { receita: c.receita, qtd: c.qtd, quem: c.quem, nivel: of && antes && nv > antes.oficios[of].nivel ? nv : null } });
+      }
       set({
         heroi: r.heroi,
         leitura: r.leitura,
@@ -103,6 +118,8 @@ export const useJogo = create<Estado>((set, get) => ({
   setAviso: (aviso) => set({ aviso }),
   bemVindo: null,
   setBemVindo: (bemVindo) => set({ bemVindo }),
+  craftPronto: null,
+  setCraftPronto: (craftPronto) => set({ craftPronto }),
 }));
 
 if (import.meta.env.DEV) (window as unknown as { __hc: typeof useJogo }).__hc = useJogo;

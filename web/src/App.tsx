@@ -15,25 +15,29 @@ import Inicio from './telas/Inicio';
 import Personagem from './telas/Personagem';
 import Inventario from './telas/Inventario';
 import Loja from './telas/Loja';
+import Oficina from './telas/Oficina';
+import AvisoOficina from './components/AvisoOficina';
 import CriarHeroi from './telas/CriarHeroi';
 import './ui/jogo.css';
 import './ui/telas.css';
 
-/** Quando a missão em andamento termina, pede ao servidor para coletar (ele confere a hora). */
+/** Quando a missão ou o craft da vez termina, pede ao servidor para coletar (ele confere a hora). */
 function useColetaAutomatica() {
   const { heroi, ocupado, pedir } = useJogo();
   const agora = useAgora();
   const pedido = useRef<string | null>(null);
   const run = heroi?.fila.find((f) => f.status === 'andamento');
+  const craft = heroi?.oficina?.[0];
+  const pronto = [run, craft].filter((x) => x && x.terminaEm !== null && agora >= x.terminaEm).map((x) => x!.uid)[0];
   useEffect(() => {
-    if (!run || ocupado || agora < run.terminaEm!) return;
-    if (pedido.current === run.uid) return;
-    pedido.current = run.uid;
+    if (!pronto || ocupado) return;
+    if (pedido.current === pronto) return;
+    pedido.current = pronto;
     pedir({ acao: 'coletar' }).then(() => {
       // se o servidor ainda não considerou terminada, tenta de novo daqui a pouco
-      setTimeout(() => { if (pedido.current === run.uid) pedido.current = null; }, 5000);
+      setTimeout(() => { if (pedido.current === pronto) pedido.current = null; }, 5000);
     });
-  }, [run, ocupado, agora, pedir]);
+  }, [pronto, ocupado, pedir]);
 }
 
 export default function App() {
@@ -71,6 +75,7 @@ export default function App() {
   else if (aba === 'personagem') tela = <Personagem />;
   else if (aba === 'inventario') tela = <Inventario />;
   else if (aba === 'loja') tela = <Loja />;
+  else if (aba === 'oficina') tela = <Oficina />;
   else tela = <Inicio />;
 
   return (
@@ -80,6 +85,7 @@ export default function App() {
       <Jornada />
       <Diario />
       <Aviso />
+      <AvisoOficina />
       <BemVindo />
     </div>
   );

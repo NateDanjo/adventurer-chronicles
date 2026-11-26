@@ -7,6 +7,7 @@ import dropsCfg from '../../config/drops.json';
 import materiaisCfg from '../../config/materiais.json';
 import monstrosCfg from '../../config/monstros.json';
 import evolucao from '../../config/evolucao.json';
+import oficinaCfg from '../../config/oficina.json';
 
 export type Ajustes = typeof ajustes;
 export type Evolucao = typeof evolucao;
@@ -75,6 +76,32 @@ export interface MonstroCfg {
   abates: Faixa;
 }
 
+export type OficioId = 'ferreiro' | 'alquimista' | 'cozinheiro' | 'curtidor';
+
+export interface OficioCfg {
+  id: OficioId;
+  nome: string;
+  icone: string;
+  categorias: string[];
+}
+
+export interface ReceitaCfg {
+  id: string;
+  oficio: OficioId;
+  /** Item, consumível, material ou ferramenta que sai pronto. */
+  resultado: string;
+  qtd: number;
+  /** Nível do ofício para o próprio herói fazer. */
+  nivel: number;
+  materiais: Record<string, number>;
+  ouro: number;
+  minutos: number;
+  xp: number;
+  /** Ouro extra que o Mestre cobra (por unidade). */
+  taxaMestre: number;
+  categoria?: string;
+}
+
 export const config = {
   ajustes,
   evolucao,
@@ -88,6 +115,13 @@ export const config = {
   consumiveis: materiaisCfg.consumiveis,
   ferramentas: materiaisCfg.ferramentas,
   monstros: monstrosCfg.monstros as unknown as MonstroCfg[],
+  oficina: {
+    fila: oficinaCfg.fila,
+    nivelMaximo: oficinaCfg.nivelMaximo,
+    xpPorNivel: oficinaCfg.xpPorNivel,
+    oficios: oficinaCfg.oficios as unknown as OficioCfg[],
+    receitas: oficinaCfg.receitas as unknown as ReceitaCfg[],
+  },
 };
 
 export type Config = typeof config;
@@ -102,3 +136,5 @@ export const item = (id: string) => buscar(config.itens, id, 'Item');
 export const missao = (id: string) => buscar(config.missoes, id, 'Missão');
 export const monstro = (id: string) => buscar(config.monstros, id, 'Monstro');
 export const setDoJogo = (id: string) => buscar(config.sets, id, 'Set');
+
+export const receita = (id: string) => buscar(config.oficina.receitas, id, 'Receita');

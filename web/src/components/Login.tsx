@@ -28,7 +28,7 @@ export default function Login() {
   return (
     <div className="parch login">
       <form className="panel lbox" onSubmit={entrar}>
-        <div className="brand lg">Hero Chronicle</div>
+        <div className="brand lg">Adventurer Chronicles</div>
         <div className="lrule" />
         {!supabase ? (
           <p className="aviso">Falta o .env.local.</p>
