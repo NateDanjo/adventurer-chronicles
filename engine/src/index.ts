@@ -7,3 +7,6 @@ export * from './regen';
 export * from './missao';
 export * from './save';
 export * from './hora';
+export * from './heroi';
+export * from './acoes';
+export * from './servidor';
