@@ -11,9 +11,12 @@
     "build": "npm run artes && npm run build -w web",
     "test": "npm test -w engine",
     "artes": "node scripts/copiar-artes.mjs",
-    "publicar": "npm run build && npx --yes netlify-cli deploy --prod --dir web/dist"
+    "publicar": "npm run build && npx --yes netlify-cli deploy --prod --dir web/dist",
+    "functions:preparar": "node scripts/preparar-functions.mjs",
+    "servidor:publicar": "npm test && npm run functions:preparar && npx supabase db push && npx supabase functions deploy acao --use-api"
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "sharp": "^0.34.0"
   }
 }
