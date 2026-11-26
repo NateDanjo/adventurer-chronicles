@@ -1,0 +1,37 @@
+{
+  "_fonte": "Planilha 'Dados do jogo', guias Poder e Níveis. Casos de teste: a engine precisa dar exatamente estes números.",
+  "xpParaOProximo": { "1": 15, "2": 55, "3": 120, "4": 210, "5": 320, "6": 450, "7": 605, "8": 780, "9": 975 },
+  "xpTotalAoChegar": { "1": 0, "2": 15, "3": 70, "4": 190, "5": 400, "6": 720, "7": 1170, "8": 1775, "9": 2555, "10": 3530 },
+  "herois": [
+    {
+      "nome": "Ladino iniciante", "classe": "ladino", "nivel": 1,
+      "atributos": { "forca": 5, "destreza": 5, "resistencia": 5, "inteligencia": 5, "vitalidade": 5, "espirito": 5 },
+      "itens": { "danoArma": 8, "defesaFisica": 11, "defesaMagica": 0, "criticoPorcento": 0, "danoCriticoPorcento": 0, "agilidade": 0, "hp": 0 },
+      "esperado": { "hpMax": 100, "mpMax": 30, "dano": 18, "chanceCritica": 0.06, "danoMedio": 18.5, "defesaFisica": 16, "defesaMagica": 2.5, "esquiva": 0.01, "poder": 87 }
+    },
+    {
+      "nome": "Ladino Nv. 2", "classe": "ladino", "nivel": 2,
+      "atributos": { "forca": 5, "destreza": 8, "resistencia": 5, "inteligencia": 5, "vitalidade": 5, "espirito": 5 },
+      "itens": { "danoArma": 10, "defesaFisica": 11, "defesaMagica": 0, "criticoPorcento": 0, "danoCriticoPorcento": 0, "agilidade": 0, "hp": 0 },
+      "esperado": { "hpMax": 105, "mpMax": 30, "dano": 26, "danoMedio": 26.9, "poder": 106 }
+    },
+    {
+      "nome": "Ladino Nv. 5", "classe": "ladino", "nivel": 5,
+      "atributos": { "forca": 5, "destreza": 13, "resistencia": 5, "inteligencia": 5, "vitalidade": 9, "espirito": 5 },
+      "itens": { "danoArma": 13, "defesaFisica": 18, "defesaMagica": 3, "criticoPorcento": 2, "danoCriticoPorcento": 0, "agilidade": 0, "hp": 24 },
+      "esperado": { "hpMax": 176, "dano": 39, "danoMedio": 40.9, "defesaFisica": 23, "defesaMagica": 5.5, "poder": 165 }
+    },
+    {
+      "nome": "Ladino Nv. 8", "classe": "ladino", "nivel": 8,
+      "atributos": { "forca": 5, "destreza": 19, "resistencia": 7, "inteligencia": 5, "vitalidade": 10, "espirito": 5 },
+      "itens": { "danoArma": 27, "defesaFisica": 26, "defesaMagica": 8, "criticoPorcento": 4, "danoCriticoPorcento": 0, "agilidade": 0, "hp": 31 },
+      "esperado": { "hpMax": 206, "dano": 65, "danoMedio": 69.2, "defesaFisica": 33, "defesaMagica": 10.5, "poder": 252 }
+    },
+    {
+      "nome": "Paladino iniciante", "classe": "paladino", "nivel": 1,
+      "atributos": { "forca": 5, "destreza": 5, "resistencia": 5, "inteligencia": 5, "vitalidade": 5, "espirito": 5 },
+      "itens": { "danoArma": 8, "defesaFisica": 11, "defesaMagica": 0, "criticoPorcento": 0, "danoCriticoPorcento": 0, "agilidade": 0, "hp": 0 },
+      "esperado": { "hpMax": 100, "mpMax": 30, "dano": 18, "poder": 87 }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "_fonte": "Planilha 'Hero Chronicle · Balanceamento de Missões' (guia Missões) + 'Primeiro recado' do tutorial. Só Fase 1 (Cripta e Covil ficam para depois). Áreas conforme o Mapa v1. Valores de exemplo.",
+  "_campos": "duracaoMin em minutos reais; hp = faixa de HP perdido antes do fator; ouro = faixa; drops em drops.json pela id",
+  "missoes": [
+    { "id": "primeiro-recado", "nome": "Primeiro recado", "tipo": "cidade", "area": "cidade-1", "duracaoMin": 1, "perigo": 0, "requisito": null, "poderRec": 0, "energia": 0, "hp": [0, 0], "ouro": [10, 10], "xp": 15, "soUmaVez": true, "tutorial": true },
+    { "id": "recados-na-cidade", "nome": "Recados na cidade", "tipo": "cidade", "area": "cidade-1", "duracaoMin": 10, "perigo": 0, "requisito": null, "poderRec": 0, "energia": 2, "hp": [0, 0], "ouro": [3, 6], "xp": 10 },
+    { "id": "aula-na-academia", "nome": "Aula na Academia", "tipo": "cidade", "area": "cidade-1", "duracaoMin": 30, "perigo": 0, "requisito": null, "poderRec": 0, "energia": 1, "hp": [0, 0], "ouro": [0, 0], "xp": 30, "_nota": "Treinamento vira missão do tipo Cidade junto com esta (proposta)" },
+    { "id": "guarda-noturna", "nome": "Guarda noturna da muralha", "tipo": "cacada", "area": "cidade-1", "duracaoMin": 480, "perigo": 1, "requisito": { "nivel": 2 }, "poderRec": 60, "energia": 20, "hp": [10, 40], "ouro": [120, 180], "xp": 200, "monstros": ["ladrao-noturno"] },
+    { "id": "slimes-do-prado", "nome": "Slimes do prado", "tipo": "cacada", "area": "prado-do-moinho", "duracaoMin": 20, "perigo": 1, "requisito": { "nivel": 1 }, "poderRec": 80, "energia": 4, "hp": [1, 30], "ouro": [2, 20], "xp": 25, "monstros": ["slime-verde", "slime-azul"] },
+    { "id": "lago-calmo", "nome": "Lago calmo", "tipo": "coleta", "profissao": "pescador", "area": "prado-do-moinho", "duracaoMin": 60, "perigo": 1, "requisito": { "ferramenta": "vara-de-pesca" }, "poderRec": 0, "energia": 8, "hp": [0, 0], "ouro": [0, 0], "xp": 25 },
+    { "id": "pedreira-velha", "nome": "Pedreira velha", "tipo": "coleta", "profissao": "minerador", "area": "pedreira-velha", "duracaoMin": 30, "perigo": 1, "requisito": { "ferramenta": "picareta" }, "poderRec": 50, "energia": 5, "hp": [0, 5], "ouro": [0, 0], "xp": 15 },
+    { "id": "bosque-de-ervas", "nome": "Bosque de ervas", "tipo": "coleta", "profissao": "botanista", "area": "bosque-do-sul", "duracaoMin": 30, "perigo": 1, "requisito": { "ferramenta": "foice" }, "poderRec": 50, "energia": 5, "hp": [0, 5], "ouro": [0, 0], "xp": 15 },
+    { "id": "clareira-do-carvalho", "nome": "Clareira do carvalho", "tipo": "coleta", "profissao": "lenhador", "area": "bosque-do-sul", "duracaoMin": 30, "perigo": 1, "requisito": { "ferramenta": "machado" }, "poderRec": 50, "energia": 5, "hp": [0, 5], "ouro": [0, 0], "xp": 15 },
+    { "id": "lobos-da-orla", "nome": "Lobos da orla", "tipo": "cacada", "area": "orla-leste", "duracaoMin": 60, "perigo": 2, "requisito": { "nivel": 3 }, "poderRec": 150, "energia": 9, "hp": [15, 50], "ouro": [40, 70], "xp": 70, "monstros": ["lobo-cinzento"] },
+    { "id": "ninho-goblin", "nome": "Ninho goblin", "tipo": "cacada", "area": "pico-do-norte", "duracaoMin": 240, "perigo": 3, "requisito": { "nivel": 6 }, "poderRec": 250, "energia": 28, "hp": [30, 90], "ouro": [200, 300], "xp": 300, "monstros": ["goblin-batedor", "goblin-xama"] }
+  ],
+  "areas": [
+    { "id": "cidade-1", "nome": "Cidade 1", "tipo": "cidade", "perigo": 1, "requisito": null, "zonaSegura": true },
+    { "id": "prado-do-moinho", "nome": "Prado do Moinho", "perigo": 1, "requisito": null },
+    { "id": "pedreira-velha", "nome": "Pedreira Velha", "perigo": 1, "requisito": null },
+    { "id": "bosque-do-sul", "nome": "Bosque do Sul", "perigo": 1, "requisito": { "nivel": 2 } },
+    { "id": "orla-leste", "nome": "Orla Leste", "perigo": 2, "requisito": { "nivel": 3 } },
+    { "id": "pico-do-norte", "nome": "Pico do Norte", "perigo": 3, "requisito": { "nivel": 6 } }
+  ],
+  "_depois": ["Cripta do Vigia (Torre do Vigia, Poder 300)", "Covil do Rei Slime (Caverna do Oeste, Poder 500)", "Ilha da Torre (Expansão 2)"]
+}

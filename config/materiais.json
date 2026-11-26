@@ -1,0 +1,25 @@
+{
+  "_fonte": "Planilha 'Dados do jogo', guia Materiais, só Fase 1. vende = preço que o Comerciante paga (piso); compra = preço no Comerciante (null = não vende).",
+  "materiais": [
+    { "id": "essencia-de-slime", "nome": "Essência de slime", "tipo": "drop", "vende": 4, "compra": null },
+    { "id": "pele-de-lobo", "nome": "Pele de lobo", "tipo": "drop", "vende": 8, "compra": null },
+    { "id": "moeda-antiga", "nome": "Moeda antiga", "tipo": "drop", "vende": 10, "compra": null },
+    { "id": "orelha-de-goblin", "nome": "Orelha de goblin", "tipo": "drop", "vende": 12, "compra": null },
+    { "id": "minerio-de-cobre", "nome": "Minério de cobre", "tipo": "mineracao", "vende": 4, "compra": null },
+    { "id": "minerio-de-ferro", "nome": "Minério de ferro", "tipo": "mineracao", "vende": 10, "compra": null },
+    { "id": "erva-curativa", "nome": "Erva curativa", "tipo": "botanica", "vende": 4, "compra": null },
+    { "id": "tora-de-carvalho", "nome": "Tora de carvalho", "tipo": "madeira", "vende": 4, "compra": null },
+    { "id": "peixe-do-lago", "nome": "Peixe do lago", "tipo": "pesca", "vende": 8, "compra": null }
+  ],
+  "consumiveis": [
+    { "id": "pocao-de-vida", "nome": "Poção de Vida", "tipo": "pocao", "vende": 5, "compra": 15, "efeito": { "hp": 40 }, "automatica": "hp abaixo de 30%" },
+    { "id": "pocao-de-mana", "nome": "Poção de Mana", "tipo": "pocao", "vende": 5, "compra": 15, "efeito": { "mp": 20 }, "automatica": "quando o MP acaba" },
+    { "id": "racao-de-viagem", "nome": "Ração de Viagem", "tipo": "comida", "vende": 10, "compra": 30, "efeito": { "energia": 5 }, "limiteDiarioNoComerciante": 3 }
+  ],
+  "ferramentas": [
+    { "id": "picareta", "nome": "Picareta", "vende": 40, "compra": 120, "libera": "minerador" },
+    { "id": "foice", "nome": "Foice", "vende": 40, "compra": 120, "libera": "botanista" },
+    { "id": "machado", "nome": "Machado", "vende": 40, "compra": 120, "libera": "lenhador" },
+    { "id": "vara-de-pesca", "nome": "Vara de pesca", "vende": 50, "compra": 150, "libera": "pescador" }
+  ]
+}

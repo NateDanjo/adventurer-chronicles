@@ -1,0 +1,59 @@
+{
+  "_fonte": "Planilha 'Dados do jogo', guia Itens, só Fase 1. O valor do status principal é CALCULADO pela engine (base do slot × raridade × crescimento por nível); 'valorEsperado' é o que a planilha deu, para os testes.",
+  "itens": [
+    { "id": "capuz-de-trapos", "nome": "Capuz de trapos", "slot": "cabeca", "classe": "todas", "estrelas": 1, "nivel": 1, "set": "trapos", "origem": "inicial", "valorEsperado": 2, "precoNpcEsperado": 6 },
+    { "id": "camisa-de-trapos", "nome": "Camisa de trapos", "slot": "peito", "classe": "todas", "estrelas": 1, "nivel": 1, "set": "trapos", "origem": "inicial", "valorEsperado": 4, "precoNpcEsperado": 8 },
+    { "id": "calca-de-trapos", "nome": "Calça de trapos", "slot": "pernas", "classe": "todas", "estrelas": 1, "nivel": 1, "set": "trapos", "origem": "inicial", "valorEsperado": 3, "precoNpcEsperado": 7 },
+    { "id": "sandalias-de-trapos", "nome": "Sandálias de trapos", "slot": "pes", "classe": "todas", "estrelas": 1, "nivel": 1, "set": "trapos", "origem": "inicial", "valorEsperado": 2, "precoNpcEsperado": 6 },
+
+    { "id": "capuz-do-andarilho", "nome": "Capuz do Andarilho", "slot": "cabeca", "classe": "todas", "estrelas": 2, "nivel": 2, "set": "andarilho", "origem": "guarda-noturna", "valorEsperado": 3, "precoNpcEsperado": 14 },
+    { "id": "peitoral-do-andarilho", "nome": "Peitoral do Andarilho", "slot": "peito", "classe": "todas", "estrelas": 2, "nivel": 2, "set": "andarilho", "origem": "guarda-noturna", "valorEsperado": 6, "precoNpcEsperado": 19 },
+    { "id": "calca-do-andarilho", "nome": "Calça do Andarilho", "slot": "pernas", "classe": "todas", "estrelas": 2, "nivel": 2, "set": "andarilho", "origem": "guarda-noturna", "valorEsperado": 4, "precoNpcEsperado": 17 },
+    { "id": "botas-do-andarilho", "nome": "Botas do Andarilho", "slot": "pes", "classe": "todas", "estrelas": 2, "nivel": 2, "set": "andarilho", "origem": "guarda-noturna", "valorEsperado": 3, "precoNpcEsperado": 14 },
+
+    { "id": "chapeu-do-aventureiro", "nome": "Chapéu do Aventureiro", "slot": "cabeca", "classe": "todas", "estrelas": 2, "nivel": 4, "set": "aventureiro", "origem": "drop raro", "valorEsperado": 4, "precoNpcEsperado": 19 },
+    { "id": "gibao-do-aventureiro", "nome": "Gibão do Aventureiro", "slot": "peito", "classe": "todas", "estrelas": 2, "nivel": 4, "set": "aventureiro", "origem": "drop raro", "valorEsperado": 7, "precoNpcEsperado": 26 },
+    { "id": "calcas-do-aventureiro", "nome": "Calças do Aventureiro", "slot": "pernas", "classe": "todas", "estrelas": 2, "nivel": 4, "set": "aventureiro", "origem": "drop raro", "valorEsperado": 5, "precoNpcEsperado": 22 },
+    { "id": "botas-do-aventureiro", "nome": "Botas do Aventureiro", "slot": "pes", "classe": "todas", "estrelas": 2, "nivel": 4, "set": "aventureiro", "origem": "drop raro", "valorEsperado": 4, "precoNpcEsperado": 19 },
+
+    { "id": "elmo-de-cobre", "nome": "Elmo de cobre", "slot": "cabeca", "classe": "todas", "estrelas": 3, "nivel": 6, "set": "cobre", "origem": "ferreiro", "valorEsperado": 5, "precoNpcEsperado": 60 },
+    { "id": "peitoral-de-cobre", "nome": "Peitoral de cobre", "slot": "peito", "classe": "todas", "estrelas": 3, "nivel": 6, "set": "cobre", "origem": "ferreiro", "valorEsperado": 11, "precoNpcEsperado": 80 },
+    { "id": "grevas-de-cobre", "nome": "Grevas de cobre", "slot": "pernas", "classe": "todas", "estrelas": 3, "nivel": 6, "set": "cobre", "origem": "ferreiro", "valorEsperado": 8, "precoNpcEsperado": 70 },
+    { "id": "botas-de-cobre", "nome": "Botas de cobre", "slot": "pes", "classe": "todas", "estrelas": 3, "nivel": 6, "set": "cobre", "origem": "ferreiro", "valorEsperado": 5, "precoNpcEsperado": 60 },
+
+    { "id": "elmo-de-ferro", "nome": "Elmo de ferro", "slot": "cabeca", "classe": "todas", "estrelas": 3, "nivel": 10, "set": "ferro", "origem": "ferreiro", "valorEsperado": 7, "precoNpcEsperado": 84 },
+    { "id": "peitoral-de-ferro", "nome": "Peitoral de ferro", "slot": "peito", "classe": "todas", "estrelas": 3, "nivel": 10, "set": "ferro", "origem": "ferreiro", "valorEsperado": 14, "precoNpcEsperado": 112 },
+    { "id": "grevas-de-ferro", "nome": "Grevas de ferro", "slot": "pernas", "classe": "todas", "estrelas": 3, "nivel": 10, "set": "ferro", "origem": "ferreiro", "valorEsperado": 11, "precoNpcEsperado": 98 },
+    { "id": "botas-de-ferro", "nome": "Botas de ferro", "slot": "pes", "classe": "todas", "estrelas": 3, "nivel": 10, "set": "ferro", "origem": "ferreiro", "valorEsperado": 7, "precoNpcEsperado": 84 },
+
+    { "id": "espada-velha", "nome": "Espada velha", "slot": "arma", "classe": "paladino", "estrelas": 1, "nivel": 1, "origem": "inicial", "valorEsperado": 8, "precoNpcEsperado": 10 },
+    { "id": "espada-de-cobre", "nome": "Espada de cobre", "slot": "arma", "classe": "paladino", "estrelas": 3, "nivel": 6, "origem": "ferreiro", "valorEsperado": 22, "precoNpcEsperado": 100 },
+    { "id": "espada-de-ferro", "nome": "Espada de ferro", "slot": "arma", "classe": "paladino", "estrelas": 3, "nivel": 10, "origem": "ferreiro", "valorEsperado": 28, "precoNpcEsperado": 140 },
+    { "id": "adaga-velha", "nome": "Adaga velha", "slot": "arma", "classe": "ladino", "estrelas": 1, "nivel": 1, "origem": "inicial", "valorEsperado": 8, "precoNpcEsperado": 10 },
+    { "id": "adaga-de-cobre", "nome": "Adaga de cobre", "slot": "arma", "classe": "ladino", "estrelas": 3, "nivel": 6, "origem": "ferreiro", "valorEsperado": 22, "precoNpcEsperado": 100 },
+    { "id": "adaga-de-ferro", "nome": "Adaga de ferro", "slot": "arma", "classe": "ladino", "estrelas": 3, "nivel": 10, "origem": "ferreiro", "valorEsperado": 28, "precoNpcEsperado": 140 },
+    { "id": "arco-curto", "nome": "Arco curto", "slot": "arma", "classe": "arqueiro", "estrelas": 1, "nivel": 1, "origem": "inicial", "valorEsperado": 8, "precoNpcEsperado": 10 },
+    { "id": "arco-de-carvalho", "nome": "Arco de carvalho", "slot": "arma", "classe": "arqueiro", "estrelas": 3, "nivel": 6, "origem": "ferreiro", "valorEsperado": 22, "precoNpcEsperado": 100 },
+    { "id": "arco-longo", "nome": "Arco longo", "slot": "arma", "classe": "arqueiro", "estrelas": 3, "nivel": 10, "origem": "ferreiro", "valorEsperado": 28, "precoNpcEsperado": 140 },
+    { "id": "cajado-de-aprendiz", "nome": "Cajado de aprendiz", "slot": "arma", "classe": "mago", "estrelas": 1, "nivel": 1, "origem": "inicial", "valorEsperado": 8, "precoNpcEsperado": 10 },
+    { "id": "cajado-de-carvalho", "nome": "Cajado de carvalho", "slot": "arma", "classe": "mago", "estrelas": 3, "nivel": 6, "origem": "ferreiro", "valorEsperado": 22, "precoNpcEsperado": 100 },
+    { "id": "cajado-de-ferro", "nome": "Cajado de ferro", "slot": "arma", "classe": "mago", "estrelas": 3, "nivel": 10, "origem": "ferreiro", "valorEsperado": 28, "precoNpcEsperado": 140 },
+
+    { "id": "escudo-de-madeira", "nome": "Escudo de madeira", "slot": "secundaria", "classe": "paladino", "estrelas": 1, "nivel": 2, "origem": "guarda-noturna", "valorEsperado": 3, "precoNpcEsperado": 10 },
+    { "id": "anel-de-cobre", "nome": "Anel de cobre", "slot": "anel", "classe": "todas", "estrelas": 3, "nivel": 6, "origem": "ferreiro", "valorEsperado": 3, "precoNpcEsperado": 120 },
+    { "id": "anel-de-ferro", "nome": "Anel de ferro", "slot": "anel", "classe": "todas", "estrelas": 3, "nivel": 10, "origem": "ferreiro", "valorEsperado": 4, "precoNpcEsperado": 168 }
+  ],
+  "sets": [
+    { "id": "trapos", "nome": "Trapos", "bonus2": null, "bonus4": null },
+    { "id": "andarilho", "nome": "Andarilho", "bonus2": { "hpMax": 5 }, "bonus4": { "bonusXp": 0.05 } },
+    { "id": "aventureiro", "nome": "Aventureiro", "bonus2": { "hpMax": 10 }, "bonus4": { "bonusOuro": 0.05 } },
+    { "id": "cobre", "nome": "Cobre", "bonus2": { "defesaFisica": 3 }, "bonus4": { "hpPerdido": -0.05 } },
+    { "id": "ferro", "nome": "Ferro", "bonus2": { "defesaFisica": 5 }, "bonus4": { "hpPerdido": -0.1 } }
+  ],
+  "inicialPorClasse": {
+    "paladino": ["espada-velha", "capuz-de-trapos", "camisa-de-trapos", "calca-de-trapos", "sandalias-de-trapos"],
+    "ladino": ["adaga-velha", "capuz-de-trapos", "camisa-de-trapos", "calca-de-trapos", "sandalias-de-trapos"],
+    "arqueiro": ["arco-curto", "capuz-de-trapos", "camisa-de-trapos", "calca-de-trapos", "sandalias-de-trapos"],
+    "mago": ["cajado-de-aprendiz", "capuz-de-trapos", "camisa-de-trapos", "calca-de-trapos", "sandalias-de-trapos"]
+  }
+}

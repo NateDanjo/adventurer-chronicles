@@ -1,0 +1,11 @@
+{
+  "_fonte": "Planilha 'Dados do jogo', guia Monstros, só Fase 1. Num idle o monstro só define o tipo de dano (Defesa física ou mágica) e o espólio.",
+  "monstros": [
+    { "id": "slime-verde", "nome": "Slime verde", "missao": "slimes-do-prado", "perigo": 1, "dano": "fisico", "abates": [6, 10] },
+    { "id": "slime-azul", "nome": "Slime azul", "missao": "slimes-do-prado", "perigo": 1, "dano": "magico", "abates": [1, 3] },
+    { "id": "ladrao-noturno", "nome": "Ladrão noturno", "missao": "guarda-noturna", "perigo": 1, "dano": "fisico", "abates": [2, 4] },
+    { "id": "lobo-cinzento", "nome": "Lobo cinzento", "missao": "lobos-da-orla", "perigo": 2, "dano": "fisico", "abates": [4, 6] },
+    { "id": "goblin-batedor", "nome": "Goblin batedor", "missao": "ninho-goblin", "perigo": 3, "dano": "fisico", "abates": [8, 12] },
+    { "id": "goblin-xama", "nome": "Goblin xamã", "missao": "ninho-goblin", "perigo": 3, "dano": "magico", "abates": [1, 2] }
+  ]
+}

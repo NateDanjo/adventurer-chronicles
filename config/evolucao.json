@@ -1,0 +1,26 @@
+{
+  "_fonte": "Planilha 'Dados do jogo', guia Evolução. Custo de um item ★1; multiplicador por raridade é proposta.",
+  "nivelDoItem": {
+    "_formulaOuro": "round(15 × (nível − 1)^1,5); Nv. 1 = 0",
+    "_formulaMinerio": "Nv. 2–5: 2 × (nível − 1) de cobre · Nv. 6–10: 2 × (nível − 5) de ferro",
+    "tabela": [
+      { "nivel": 2, "bonus": 0.08, "ouro": 15, "cobre": 2, "ferro": 0 },
+      { "nivel": 3, "bonus": 0.16, "ouro": 42, "cobre": 4, "ferro": 0 },
+      { "nivel": 4, "bonus": 0.24, "ouro": 78, "cobre": 6, "ferro": 0 },
+      { "nivel": 5, "bonus": 0.32, "ouro": 120, "cobre": 8, "ferro": 0 },
+      { "nivel": 6, "bonus": 0.40, "ouro": 168, "cobre": 0, "ferro": 2 },
+      { "nivel": 7, "bonus": 0.48, "ouro": 220, "cobre": 0, "ferro": 4 },
+      { "nivel": 8, "bonus": 0.56, "ouro": 278, "cobre": 0, "ferro": 6 },
+      { "nivel": 9, "bonus": 0.64, "ouro": 339, "cobre": 0, "ferro": 8 },
+      { "nivel": 10, "bonus": 0.72, "ouro": 405, "cobre": 0, "ferro": 10 }
+    ],
+    "multiplicadorPorEstrelas": { "1": 1, "2": 1.5, "3": 2 }
+  },
+  "refino": [
+    { "refino": 1, "bonus": 0.1, "ouro": 50, "consome": "1 item igual" },
+    { "refino": 2, "bonus": 0.2, "ouro": 100, "consome": "1 item igual" },
+    { "refino": 3, "bonus": 0.3, "ouro": 200, "consome": "1 item igual" },
+    { "refino": 4, "bonus": 0.4, "ouro": 400, "consome": "1 item igual" },
+    { "refino": 5, "bonus": 0.5, "ouro": 800, "consome": "1 item igual" }
+  ]
+}

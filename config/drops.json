@@ -1,0 +1,35 @@
+{
+  "_fonte": "Planilha 'Dados do jogo', guia Drops, só Fase 1. chance de 0 a 1; qtd = [mín, máx].",
+  "drops": {
+    "slimes-do-prado": [
+      { "item": "essencia-de-slime", "chance": 0.8, "qtd": [1, 3] },
+      { "item": "chapeu-do-aventureiro", "chance": 0.01, "qtd": [1, 1] },
+      { "item": "gibao-do-aventureiro", "chance": 0.01, "qtd": [1, 1] },
+      { "item": "calcas-do-aventureiro", "chance": 0.01, "qtd": [1, 1] },
+      { "item": "botas-do-aventureiro", "chance": 0.01, "qtd": [1, 1] }
+    ],
+    "guarda-noturna": [
+      { "item": "moeda-antiga", "chance": 0.5, "qtd": [1, 2] },
+      { "item": "capuz-do-andarilho", "chance": 0.04, "qtd": [1, 1] },
+      { "item": "peitoral-do-andarilho", "chance": 0.04, "qtd": [1, 1] },
+      { "item": "calca-do-andarilho", "chance": 0.04, "qtd": [1, 1] },
+      { "item": "botas-do-andarilho", "chance": 0.04, "qtd": [1, 1] },
+      { "item": "escudo-de-madeira", "chance": 0.05, "qtd": [1, 1] }
+    ],
+    "lobos-da-orla": [
+      { "item": "pele-de-lobo", "chance": 0.7, "qtd": [1, 2] },
+      { "item": "chapeu-do-aventureiro", "chance": 0.03, "qtd": [1, 1] },
+      { "item": "gibao-do-aventureiro", "chance": 0.03, "qtd": [1, 1] },
+      { "item": "calcas-do-aventureiro", "chance": 0.03, "qtd": [1, 1] },
+      { "item": "botas-do-aventureiro", "chance": 0.03, "qtd": [1, 1] }
+    ],
+    "pedreira-velha": [
+      { "item": "minerio-de-cobre", "chance": 1.0, "qtd": [3, 6] },
+      { "item": "minerio-de-ferro", "chance": 0.15, "qtd": [1, 2] }
+    ],
+    "bosque-de-ervas": [{ "item": "erva-curativa", "chance": 1.0, "qtd": [3, 6] }],
+    "clareira-do-carvalho": [{ "item": "tora-de-carvalho", "chance": 1.0, "qtd": [3, 6] }],
+    "lago-calmo": [{ "item": "peixe-do-lago", "chance": 1.0, "qtd": [2, 5] }],
+    "ninho-goblin": [{ "item": "orelha-de-goblin", "chance": 0.9, "qtd": [2, 5] }]
+  }
+}

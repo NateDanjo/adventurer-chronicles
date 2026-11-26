@@ -1,0 +1,19 @@
+{
+  "name": "hero-chronicle",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "engine",
+    "web"
+  ],
+  "scripts": {
+    "dev": "npm run artes && npm run dev -w web",
+    "build": "npm run artes && npm run build -w web",
+    "test": "npm test -w engine",
+    "artes": "node scripts/copiar-artes.mjs",
+    "publicar": "npm run build && npx --yes netlify-cli deploy --prod --dir web/dist"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}
