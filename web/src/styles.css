@@ -44,6 +44,7 @@ nav {
 }
 .syncb:hover { border-color: #F1D58E; background: rgba(217,182,106,.16) }
 .syncb.idle { color: #A8977A }
+.syncb.paused { border-color: rgba(232,144,126,.7); color: #E8B4A6 }
 .syncb .medal { width: 28px; height: 28px }
 .syncb .medal .ic { width: 16px; height: 16px }
 .syncb.busy .medal .ic { animation: spin 2.4s linear infinite }
@@ -88,6 +89,17 @@ h1 { margin: 0; font-size: 40px; font-weight: 600; line-height: 1.05; color: #FF
 .btn.prim { background: linear-gradient(180deg, #8A6A2C, #5A4220); border-color: #F1D58E; color: #FFF4DA }
 .btn.ghost { background: transparent; border-color: rgba(201,164,92,.4); color: #CDBB93 }
 .btn:disabled { opacity: .55; cursor: default }
+
+/* ---------- painel de teste (só no dev) ---------- */
+.teste { padding: 22px 26px; font-size: 18px; display: flex; flex-direction: column; gap: 12px }
+.teste .kick { font-family: var(--cap); font-size: 13px; letter-spacing: .14em; color: #E8B4A6 }
+.teste p { margin: 0 }
+.teste .linha { display: flex; gap: 10px; flex-wrap: wrap }
+.teste input, .teste select {
+  height: 48px; padding: 0 12px; background: rgba(12,8,4,.7); border: 1px solid rgba(201,164,92,.45);
+  color: #F4E4BC; font-family: var(--serif); font-size: 18px;
+}
+.teste pre { margin: 0; white-space: pre-wrap; font-size: 15px; color: #CDBB93; max-height: 260px; overflow: hidden }
 
 /* ---------- login ---------- */
 .login { align-items: center; justify-content: center }

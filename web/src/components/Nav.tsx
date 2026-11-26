@@ -4,7 +4,11 @@ import { ABAS, useJogo } from '../store';
 const ASSET = '/assets/icones';
 
 export default function Nav() {
-  const { aba, setAba } = useJogo();
+  const { aba, setAba, heroi, leitura } = useJogo();
+  const ouro = heroi?.ouro ?? 0;
+  const energia = Math.floor(leitura?.energia ?? 0);
+  const materiais = Object.values(heroi?.materiais ?? {}).reduce((a, b) => a + b, 0);
+  const rodando = heroi?.fila.find((f) => f.status === 'andamento');
 
   return (
     <nav>
@@ -17,17 +21,16 @@ export default function Nav() {
         ))}
       </div>
       <div className="navr">
-        <button className="syncb idle" title="Jornada">
+        <button className={`syncb ${heroi?.filaPausada ? 'paused' : rodando ? 'busy' : 'idle'}`} title="Jornada">
           <span className="medal">
             <i className="ic ic-sync" />
           </span>
-          <span>Livre</span>
+          <span>{heroi?.filaPausada ? 'Fila pausada' : rodando ? 'Em missão' : 'Livre'}</span>
         </button>
-        {/* Valores reais chegam do servidor no Marco 3. */}
         <div className="cur">
-          <span>0<img src={`${ASSET}/icon-coin-single.webp`} alt="ouro" /></span>
-          <span>0<img src={`${ASSET}/icon-energy.webp`} alt="energia" /></span>
-          <span>0<img src={`${ASSET}/icon-stone.webp`} alt="materiais" /></span>
+          <span>{ouro}<img src={`${ASSET}/icon-coin-single.webp`} alt="ouro" /></span>
+          <span>{energia}<img src={`${ASSET}/icon-energy.webp`} alt="energia" /></span>
+          <span>{materiais}<img src={`${ASSET}/icon-stone.webp`} alt="materiais" /></span>
         </div>
         <button className="sair" onClick={() => supabase?.auth.signOut()}>
           Sair

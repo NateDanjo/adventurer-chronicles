@@ -3,9 +3,10 @@ import { supabase } from './supabase';
 import { ABAS, useJogo } from './store';
 import Nav from './components/Nav';
 import Login from './components/Login';
+import PainelTeste from './components/PainelTeste';
 
 export default function App() {
-  const { session, carregando, setSession, aba } = useJogo();
+  const { session, carregando, setSession, aba, pedir } = useJogo();
 
   useEffect(() => {
     if (!supabase) {
@@ -16,6 +17,12 @@ export default function App() {
     const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
     return () => data.subscription.unsubscribe();
   }, [setSession]);
+
+  // Ao entrar: pede o estado ao servidor (ele resolve as missões que terminaram).
+  const userId = session?.user.id;
+  useEffect(() => {
+    if (userId) pedir({ acao: 'estado' });
+  }, [userId, pedir]);
 
   if (carregando) return <div className="parch" />;
   if (!session) return <Login />;
@@ -28,7 +35,7 @@ export default function App() {
         <h1>{nome}</h1>
         <div className="rule" />
       </div>
-      <main className="tela" />
+      <main className="tela">{import.meta.env.DEV && <PainelTeste />}</main>
     </div>
   );
 }
